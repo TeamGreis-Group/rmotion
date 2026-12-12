@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://rinormotion.de/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rinormotion.de/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rinormotion.de/" />
+  </url>
+  <url>
+    <loc>https://rinormotion.de/vereine</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rinormotion.de/vereine" />
+  </url>
+  <url>
+    <loc>https://rinormotion.de/firmen</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rinormotion.de/firmen" />
+  </url>
+  <url>
+    <loc>https://rinormotion.de/personal-training</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rinormotion.de/personal-training" />
+  </url>
+  <url>
+    <loc>https://rinormotion.de/trainer-werden</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rinormotion.de/trainer-werden" />
+  </url>
+  <url>
+    <loc>https://rinormotion.de/kontakt</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rinormotion.de/kontakt" />
+  </url>
+  <url>
+    <loc>https://rinormotion.de/impressum</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rinormotion.de/impressum" />
+  </url>
+  <url>
+    <loc>https://rinormotion.de/datenschutz</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rinormotion.de/datenschutz" />
+  </url>
+  <url>
+    <loc>https://rinormotion.de/admin</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>never</changefreq>
+    <priority>0.1</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rinormotion.de/admin" />
+  </url>
+</urlset>

@@ -42,6 +42,7 @@ body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"SF 
 .liquid-glass-interactive:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(255,255,255,.03),0 20px 50px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08),0 0 30px rgba(52,211,153,.15)}
 .spatial-view{animation:spatialEnter .42s cubic-bezier(.16,1,.3,1) forwards}
 @keyframes spatialEnter{0%{opacity:0;transform:translateY(14px) scale(.988);filter:blur(5px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes slide-up{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
 @media (prefers-reduced-motion:reduce){.spatial-view{animation:none}.animate-pulse{animation:none}}
 .glass-btn-primary{background:linear-gradient(135deg,#34D399 0%,#10B981 50%,#059669 100%);border:1px solid rgba(255,255,255,.15);color:#090A0F;font-weight:700;transition:all .2s cubic-bezier(.16,1,.3,1);box-shadow:0 4px 16px rgba(16,185,129,.35),inset 0 1px 0 rgba(255,255,255,.25),0 0 0 1px rgba(255,255,255,.05)}
 .glass-btn-secondary{background:linear-gradient(145deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.015) 100%);border:1px solid rgba(255,255,255,.12);color:#fff;transition:all .2s cubic-bezier(.16,1,.3,1)}
@@ -148,6 +149,12 @@ body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"SF 
                 title: 'Kontakt & Projektanfrage | Rinormotion',
                 description: 'Direkter Kontakt zu Rinor Maxhuni. Wähle dein Thema – das Formular passt sich automatisch an. WhatsApp, Telefon, E-Mail oder Projektanfrage.',
                 canonical: '/kontakt'
+            },
+            admin: {
+                title: 'Admin Dashboard | Rinormotion',
+                description: 'Passwortgeschützter Administrationsbereich für Rinormotion.',
+                canonical: '/admin',
+                noIndex: true
             }
         };
 
@@ -172,6 +179,19 @@ body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"SF 
                 document.head.appendChild(descMeta);
             }
             descMeta.content = config.description;
+
+            // Handle noindex for admin routes
+            let robotsMeta = document.querySelector('meta[name="robots"]');
+            if (config.noIndex) {
+                if (!robotsMeta) {
+                    robotsMeta = document.createElement('meta');
+                    robotsMeta.name = 'robots';
+                    document.head.appendChild(robotsMeta);
+                }
+                robotsMeta.content = 'noindex, nofollow';
+            } else if (robotsMeta) {
+                robotsMeta.content = 'index, follow';
+            }
 
             let canonicalLink = document.querySelector('link[rel="canonical"]');
             if (!canonicalLink) {
@@ -249,6 +269,445 @@ body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"SF 
             renderIcons();
             bindSpecularGlassTracking();
             window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+
+            // Initialize admin dashboard if on admin route
+            if (route === 'admin') {
+                initAdminDashboard();
+            }
+        }
+
+        // =========================================================
+        // ADMIN DASHBOARD LOGIC
+        // =========================================================
+        const ADMIN_PASSWORD_KEY = 'rm_admin_password_hash';
+        const ADMIN_SESSION_KEY = 'rm_admin_session';
+        const ADMIN_CONFIG_KEY = 'rm_admin_config';
+        const ADMIN_DEFAULT_PASSWORD = 'Rinormotion2026!SecureAdmin'; // Change on first login!
+
+        // Password hashing (simple client-side - for demo, use server-side in production)
+        async function hashPassword(password) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(password + 'rmotion-salt-2026');
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function initAdminDashboard() {
+            // Check for existing session
+            const session = sessionStorage.getItem(ADMIN_SESSION_KEY);
+            const storedHash = localStorage.getItem(ADMIN_PASSWORD_KEY);
+
+            if (session && storedHash) {
+                showAdminPanel();
+            } else {
+                showAdminLogin();
+            }
+
+            // Login form handler
+            const loginForm = document.getElementById('admin-login-form');
+            if (loginForm) {
+                loginForm.addEventListener('submit', handleAdminLogin);
+            }
+
+            // Tab switching
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchAdminTab(btn.dataset.adminTab));
+            });
+
+            // Settings form
+            const settingsForm = document.getElementById('admin-settings-form');
+            if (settingsForm) {
+                settingsForm.addEventListener('submit', handleSettingsSave);
+                loadSettings();
+            }
+
+            // Password change form
+            const passwordForm = document.getElementById('admin-password-form');
+            if (passwordForm) {
+                passwordForm.addEventListener('submit', handlePasswordChange);
+            }
+
+            // Logout button
+            const logoutBtn = document.querySelector('[onclick="adminLogout()"]');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', adminLogout);
+            }
+
+            // Revoke all sessions
+            const revokeBtn = document.querySelector('[onclick="adminRevokeAllSessions()"]');
+            if (revokeBtn) {
+                revokeBtn.addEventListener('click', adminRevokeAllSessions);
+            }
+
+            // Load overview stats
+            loadOverviewStats();
+            loadVersionInfo();
+            loadChangelog();
+        }
+
+        async function hashPassword(password) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(password + 'rmotion-salt-2026');
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function initAdminDashboard() {
+            // Check for existing session
+            const session = sessionStorage.getItem(ADMIN_SESSION_KEY);
+            const storedHash = localStorage.getItem(ADMIN_PASSWORD_KEY);
+
+            if (session && storedHash) {
+                showAdminPanel();
+            } else {
+                showAdminLogin();
+            }
+
+            // Login form handler
+            const loginForm = document.getElementById('admin-login-form');
+            if (loginForm) {
+                loginForm.addEventListener('submit', handleAdminLogin);
+            }
+
+            // Tab switching
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchAdminTab(btn.dataset.adminTab));
+            });
+
+            // Settings form
+            const settingsForm = document.getElementById('admin-settings-form');
+            if (settingsForm) {
+                settingsForm.addEventListener('submit', handleSettingsSave);
+                loadSettings();
+            }
+
+            // Password change form
+            const passwordForm = document.getElementById('admin-password-form');
+            if (passwordForm) {
+                passwordForm.addEventListener('submit', handlePasswordChange);
+            }
+
+            // Logout button
+            const logoutBtn = document.querySelector('[onclick="adminLogout()"]');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', adminLogout);
+            }
+
+            // Revoke all sessions
+            const revokeBtn = document.querySelector('[onclick="adminRevokeAllSessions()"]');
+            if (revokeBtn) {
+                revokeBtn.addEventListener('click', adminRevokeAllSessions);
+            }
+
+            // Load overview stats
+            loadOverviewStats();
+            loadVersionInfo();
+            loadChangelog();
+        }
+
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const passwordInput = document.getElementById('admin-password');
+            const errorEl = document.getElementById('admin-login-error');
+            const password = passwordInput.value;
+
+            const hash = await hashPassword(password);
+            const storedHash = localStorage.getItem(ADMIN_PASSWORD_KEY);
+
+            // If no password set yet, set it (first login)
+            if (!storedHash) {
+                localStorage.setItem(ADMIN_PASSWORD_KEY, hash);
+                sessionStorage.setItem(ADMIN_SESSION_KEY, 'authenticated');
+                showAdminPanel();
+                return;
+            }
+
+            if (hash === storedHash) {
+                sessionStorage.setItem(ADMIN_SESSION_KEY, 'authenticated');
+                showAdminPanel();
+            } else {
+                errorEl.textContent = 'Falsches Passwort. Bitte versuchen Sie es erneut.';
+                errorEl.classList.remove('hidden');
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        }
+
+        function showAdminLogin() {
+            document.getElementById('admin-login').classList.remove('hidden');
+            document.getElementById('admin-panel').classList.add('hidden');
+        }
+
+        function showAdminPanel() {
+            document.getElementById('admin-login').classList.add('hidden');
+            document.getElementById('admin-panel').classList.remove('hidden');
+            renderIcons(document.getElementById('admin-panel'));
+        }
+
+        function switchAdminTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                const isActive = btn.dataset.adminTab === tabName;
+                btn.setAttribute('aria-selected', isActive);
+                if (isActive) {
+                    btn.classList.add('bg-white/15', 'text-white', 'shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]');
+                    btn.classList.remove('text-slate-400');
+                } else {
+                    btn.classList.remove('bg-white/15', 'text-white', 'shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]');
+                    btn.classList.add('text-slate-400');
+                }
+            });
+
+            // Update tab panels
+            document.querySelectorAll('.admin-tab-panel').forEach(panel => {
+                const isActive = panel.id === `admin-tab-${tabName}`;
+                if (isActive) {
+                    panel.classList.remove('hidden');
+                } else {
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        function handleSettingsSave(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const settings = Object.fromEntries(formData.entries());
+            settings.maintenanceMode = e.target.maintenanceMode.checked;
+            settings.updatedAt = new Date().toISOString();
+
+            localStorage.setItem(ADMIN_CONFIG_KEY, JSON.stringify(settings));
+            updateMetaFromSettings(settings);
+
+            // Update form endpoint meta tag
+            if (settings.formEndpoint) {
+                let meta = document.querySelector('meta[name="form-endpoint"]');
+                if (!meta) {
+                    meta = document.createElement('meta');
+                    meta.name = 'form-endpoint';
+                    document.head.appendChild(meta);
+                }
+                meta.content = settings.formEndpoint;
+            }
+
+            showToast('Einstellungen gespeichert', 'success');
+        }
+
+        function loadSettings() {
+            const settings = JSON.parse(localStorage.getItem(ADMIN_CONFIG_KEY) || '{}');
+            if (settings.siteTitle) document.getElementById('setting-site-title').value = settings.siteTitle;
+            if (settings.siteDescription) document.getElementById('setting-site-description').value = settings.siteDescription;
+            if (settings.contactEmail) document.getElementById('setting-contact-email').value = settings.contactEmail;
+            if (settings.contactPhone) document.getElementById('setting-contact-phone').value = settings.contactPhone;
+            if (settings.formEndpoint) document.getElementById('setting-form-endpoint').value = settings.formEndpoint;
+            if (settings.maintenanceMode) document.getElementById('setting-maintenance').checked = true;
+        }
+
+        function updateMetaFromSettings(settings) {
+            if (settings.siteTitle) {
+                document.title = settings.siteTitle;
+                const ogTitle = document.querySelector('meta[property="og:title"]');
+                if (ogTitle) ogTitle.content = settings.siteTitle;
+                const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+                if (twitterTitle) twitterTitle.content = settings.siteTitle;
+            }
+            if (settings.siteDescription) {
+                const descMeta = document.querySelector('meta[name="description"]');
+                if (descMeta) descMeta.content = settings.siteDescription;
+                const ogDesc = document.querySelector('meta[property="og:description"]');
+                if (ogDesc) ogDesc.content = settings.siteDescription;
+                const twitterDesc = document.querySelector('meta[name="twitter:description"]');
+                if (twitterDesc) twitterDesc.content = settings.siteDescription;
+            }
+        }
+
+        async function handlePasswordChange(e) {
+            e.preventDefault();
+            const currentPassword = document.getElementById('admin-current-password').value;
+            const newPassword = document.getElementById('admin-new-password').value;
+            const confirmPassword = document.getElementById('admin-confirm-password').value;
+
+            const currentHash = await hashPassword(currentPassword);
+            const storedHash = localStorage.getItem(ADMIN_PASSWORD_KEY);
+
+            if (currentHash !== storedHash) {
+                showToast('Aktuelles Passwort ist falsch', 'error');
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                showToast('Passwörter stimmen nicht überein', 'error');
+                return;
+            }
+
+            if (newPassword.length < 12) {
+                showToast('Neues Passwort muss mindestens 12 Zeichen lang sein', 'error');
+                return;
+            }
+
+            const newHash = await hashPassword(newPassword);
+            localStorage.setItem(ADMIN_PASSWORD_KEY, newHash);
+            showToast('Passwort erfolgreich geändert', 'success');
+            e.target.reset();
+        }
+
+        function adminLogout() {
+            sessionStorage.removeItem(ADMIN_SESSION_KEY);
+            showAdminLogin();
+            navigate('home');
+            showToast('Abgemeldet', 'info');
+        }
+
+        function adminRevokeAllSessions() {
+            if (confirm('Alle Admin-Sitzungen widerrufen? Sie müssen sich erneut anmelden.')) {
+                localStorage.removeItem(ADMIN_PASSWORD_KEY);
+                sessionStorage.removeItem(ADMIN_SESSION_KEY);
+                showToast('Alle Sitzungen widerrufen', 'success');
+                setTimeout(() => { navigate('home'); }, 1000);
+            }
+        }
+
+        function loadOverviewStats() {
+            // Simulated stats - in production, fetch from analytics API
+            const stats = {
+                visits: Math.floor(Math.random() * 5000) + 1000,
+                forms: Math.floor(Math.random() * 200) + 50,
+                conversion: (Math.random() * 3 + 1).toFixed(1),
+                uptime: '99.9%'
+            };
+            document.getElementById('stat-visits').textContent = stats.visits.toLocaleString('de-DE');
+            document.getElementById('stat-forms').textContent = stats.forms;
+            document.getElementById('stat-conversion').textContent = stats.conversion + '%';
+            document.getElementById('stat-uptime').textContent = stats.uptime;
+        }
+
+        async function loadVersionInfo() {
+            try {
+                const response = await fetch('https://api.github.com/repos/TeamGreis-Group/rmotion/commits/main', {
+                    headers: { 'Accept': 'application/vnd.github.v3+json' }
+                });
+                if (response.ok) {
+                    const data = await response.json();
+                    const sha = data.sha.substring(0, 7);
+                    const date = new Date(data.commit.author.date).toLocaleDateString('de-DE');
+                    document.getElementById('admin-current-version').textContent = `${sha} (${date})`;
+                }
+            } catch (e) {
+                document.getElementById('admin-current-version').textContent = 'Unbekannt';
+            }
+        }
+
+        async function loadChangelog() {
+            try {
+                const response = await fetch('https://api.github.com/repos/TeamGreis-Group/rmotion/commits?per_page=5', {
+                    headers: { 'Accept': 'application/vnd.github.v3+json' }
+                });
+                if (response.ok) {
+                    const commits = await response.json();
+                    const changelog = commits.map(c => {
+                        const date = new Date(c.commit.author.date).toLocaleDateString('de-DE');
+                        const msg = c.commit.message.split('\n')[0];
+                        return `<div class="flex gap-2"><span class="text-slate-500">${date}</span><span class="font-mono text-emerald-400">${c.sha.substring(0,7)}</span><span>${msg}</span></div>`;
+                    }).join('');
+                    document.getElementById('admin-changelog').innerHTML = changelog;
+                }
+            } catch (e) {
+                document.getElementById('admin-changelog').innerHTML = '<div class="text-slate-500">Konnte Changelog nicht laden</div>';
+            }
+        }
+
+        async function adminCheckUpdates() {
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.textContent = 'Prüfe...';
+            btn.disabled = true;
+
+            try {
+                const response = await fetch('https://api.github.com/repos/TeamGreis-Group/rmotion/commits/main', {
+                    headers: { 'Accept': 'application/vnd.github.v3+json' }
+                });
+                if (response.ok) {
+                    const data = await response.json();
+                    const sha = data.sha.substring(0, 7);
+                    const currentSha = document.getElementById('admin-current-version').textContent.split(' ')[0];
+                    if (sha !== currentSha && currentSha !== 'Unbekannt') {
+                        document.getElementById('admin-version-status').textContent = 'Update verfügbar';
+                        document.getElementById('admin-version-status').className = 'px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-medium';
+                        showToast('Neue Version verfügbar: ' + sha, 'info');
+                    } else {
+                        showToast('Bereits auf dem neuesten Stand', 'success');
+                    }
+                    loadVersionInfo();
+                    loadChangelog();
+                }
+            } catch (e) {
+                showToast('Update-Prüfung fehlgeschlagen', 'error');
+            } finally {
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        function adminForceUpdate() {
+            if (confirm('Seite neu laden und Service Worker aktualisieren?')) {
+                if ('serviceWorker' in navigator) {
+                    const registrations = await navigator.serviceWorker.getRegistrations();
+                    for (const reg of registrations) {
+                        await reg.unregister();
+                    }
+                }
+                window.location.reload(true);
+            }
+        }
+
+        function adminExportConfig() {
+            const config = {
+                settings: JSON.parse(localStorage.getItem(ADMIN_CONFIG_KEY) || '{}'),
+                exportedAt: new Date().toISOString(),
+                version: '1.0'
+            };
+            const blob = new Blob([JSON.stringify(config, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `rmotion-config-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Konfiguration exportiert', 'success');
+        }
+
+        function adminExportForms() {
+            showToast('Formular-Export erfordert Server-Backend (Formspree/Netlify API)', 'info');
+        }
+
+        function adminClearForms() {
+            if (confirm('Alle lokalen Formular-Daten löschen? Server-seitige Daten (Formspree) bleiben erhalten.')) {
+                localStorage.removeItem('rm_form_submissions');
+                showToast('Lokale Formular-Daten gelöscht', 'success');
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            // Remove existing toasts
+            document.querySelectorAll('.admin-toast').forEach(t => t.remove());
+
+            const toast = document.createElement('div');
+            toast.className = `admin-toast fixed bottom-6 right-4 z-[200] px-5 py-3 rounded-xl font-medium text-sm shadow-xl transition-all animate-slide-up ${
+                type === 'success' ? 'bg-emerald-400/90 text-slate-950' :
+                type === 'error' ? 'bg-red-400/90 text-white' :
+                type === 'info' ? 'bg-cyan-400/90 text-slate-950' :
+                'bg-slate-700/90 text-white'
+            }`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
         }
 
         // Delegated click handler for navigation links (anchors with data-route)
@@ -1632,11 +2091,254 @@ body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"SF 
                                     Neue Anfrage starten
                                 </button>
                             </div>
-                        </div>
+                            </div>
                     </section>
                 </div>
             `
-        };
+        },
+        // ADMIN DASHBOARD (Password Protected)
+        admin: () => `
+            <div class="spatial-view max-w-4xl mx-auto px-4 sm:px-6 space-y-8 py-12" id="admin-dashboard">
+                <div id="admin-login" class="liquid-glass rounded-[32px] p-8 text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-emerald-400/20 to-cyan-400/20 border border-white/20 flex items-center justify-center">
+                        <i data-lucide="lock" class="w-8 h-8 text-emerald-400"></i>
+                    </div>
+                    <h1 class="font-display font-bold text-2xl sm:text-3xl text-white mb-2">Admin Dashboard</h1>
+                    <p class="text-slate-400 mb-6">Passwortgeschützter Administrationsbereich</p>
+                    <form id="admin-login-form" class="space-y-4 max-w-md mx-auto">
+                        <div>
+                            <label for="admin-password" class="sr-only">Admin-Passwort</label>
+                            <input type="password" id="admin-password" name="password" required placeholder="Admin-Passwort eingeben" class="glass-input w-full px-4 py-3 rounded-xl text-base text-center" autocomplete="current-password">
+                        </div>
+                        <button type="submit" class="glass-btn-primary w-full py-3 rounded-full font-display font-bold text-sm flex items-center justify-center gap-2">
+                            <span>Anmelden</span>
+                            <i data-lucide="log-in" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                    <p id="admin-login-error" class="hidden text-red-400 text-sm mt-4" role="alert"></p>
+                </div>
+                <div id="admin-panel" class="hidden space-y-6">
+                    <!-- Admin Navigation -->
+                    <nav class="liquid-glass rounded-[24px] p-4" aria-label="Admin Navigation">
+                        <ul class="flex flex-wrap gap-2 justify-center" role="tablist">
+                            <li><button role="tab" aria-selected="true" data-admin-tab="overview" class="admin-tab-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-white/15 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]">Übersicht</button></li>
+                            <li><button role="tab" aria-selected="false" data-admin-tab="settings" class="admin-tab-btn px-4 py-2 rounded-full text-sm font-medium transition-all text-slate-400 hover:text-white">Einstellungen</button></li>
+                            <li><button role="tab" aria-selected="false" data-admin-tab="content" class="admin-tab-btn px-4 py-2 rounded-full text-sm font-medium transition-all text-slate-400 hover:text-white">Inhalte</button></li>
+                            <li><button role="tab" aria-selected="false" data-admin-tab="forms" class="admin-tab-btn px-4 py-2 rounded-full text-sm font-medium transition-all text-slate-400 hover:text-white">Formulare</button></li>
+                            <li><button role="tab" aria-selected="false" data-admin-tab="updates" class="admin-tab-btn px-4 py-2 rounded-full text-sm font-medium transition-all text-slate-400 hover:text-white">Updates</button></li>
+                            <li><button role="tab" aria-selected="false" data-admin-tab="security" class="admin-tab-btn px-4 py-2 rounded-full text-sm font-medium transition-all text-slate-400 hover:text-white">Sicherheit</button></li>
+                        </ul>
+                    </nav>
+
+                    <!-- Overview Tab -->
+                    <div id="admin-tab-overview" class="admin-tab-panel" role="tabpanel">
+                        <div class="liquid-glass rounded-[24px] p-6">
+                            <h2 class="font-display font-bold text-xl text-white mb-4">Dashboard Übersicht</h2>
+                            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                                <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 text-center">
+                                    <div class="font-display font-extrabold text-3xl text-emerald-400" id="stat-visits">—</div>
+                                    <div class="text-sm text-slate-400 mt-1">Besuche (30 Tage)</div>
+                                </div>
+                                <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 text-center">
+                                    <div class="font-display font-extrabold text-3xl text-cyan-400" id="stat-forms">—</div>
+                                    <div class="text-sm text-slate-400 mt-1">Formular-Einreichungen</div>
+                                </div>
+                                <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 text-center">
+                                    <div class="font-display font-extrabold text-3xl text-teal-400" id="stat-conversion">—</div>
+                                    <div class="text-sm text-slate-400 mt-1">Konversion</div>
+                                </div>
+                                <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 text-center">
+                                    <div class="font-display font-extrabold text-3xl text-indigo-400" id="stat-uptime">—</div>
+                                    <div class="text-sm text-slate-400 mt-1">Uptime</div>
+                                </div>
+                            </div>
+                            <div class="mt-6 rounded-xl bg-white/[0.02] border border-white/10 p-4">
+                                <h3 class="font-display font-bold text-lg text-white mb-3">Schnellzugriff</h3>
+                                <div class="flex flex-wrap gap-3">
+                                    <button onclick="navigate('home')" class="glass-btn-secondary px-4 py-2 rounded-full text-sm">Zur Startseite</button>
+                                    <button onclick="navigate('kontakt')" class="glass-btn-secondary px-4 py-2 rounded-full text-sm">Kontakt testen</button>
+                                    <button onclick="adminCheckUpdates()" class="glass-btn-secondary px-4 py-2 rounded-full text-sm">Updates prüfen</button>
+                                    <button onclick="adminExportConfig()" class="glass-btn-secondary px-4 py-2 rounded-full text-sm">Config exportieren</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Tab -->
+                    <div id="admin-tab-settings" class="admin-tab-panel hidden" role="tabpanel">
+                        <div class="liquid-glass rounded-[24px] p-6 space-y-6">
+                            <h2 class="font-display font-bold text-xl text-white mb-2">Allgemeine Einstellungen</h2>
+                            <form id="admin-settings-form" class="space-y-6">
+                                <div>
+                                    <label for="setting-site-title" class="block text-sm font-medium text-slate-300 mb-1.5">Seitentitel</label>
+                                    <input type="text" id="setting-site-title" name="siteTitle" value="Rinormotion — Athletik, Reha & Performance" class="glass-input w-full px-4 py-3 rounded-xl">
+                                </div>
+                                <div>
+                                    <label for="setting-site-description" class="block text-sm font-medium text-slate-300 mb-1.5">Meta Description (Standard)</label>
+                                    <textarea id="setting-site-description" name="siteDescription" rows="3" class="glass-input w-full px-4 py-3 rounded-xl">Ganzheitliche Sportwissenschaft &amp; Sportphysiotherapie unter der Leitung von Rinor Maxhuni.</textarea>
+                                </div>
+                                <div>
+                                    <label for="setting-contact-email" class="block text-sm font-medium text-slate-300 mb-1.5">Kontakt E-Mail</label>
+                                    <input type="email" id="setting-contact-email" name="contactEmail" value="kontakt@rinormotion.de" class="glass-input w-full px-4 py-3 rounded-xl">
+                                </div>
+                                <div>
+                                    <label for="setting-contact-phone" class="block text-sm font-medium text-slate-300 mb-1.5">Telefon / WhatsApp</label>
+                                    <input type="tel" id="setting-contact-phone" name="contactPhone" value="0178 8066349" class="glass-input w-full px-4 py-3 rounded-xl">
+                                </div>
+                                <div>
+                                    <label for="setting-form-endpoint" class="block text-sm font-medium text-slate-300 mb-1.5">Formular-Endpunkt (Formspree/Netlify)</label>
+                                    <input type="url" id="setting-form-endpoint" name="formEndpoint" placeholder="https://formspree.io/f/xxx" class="glass-input w-full px-4 py-3 rounded-xl">
+                                    <p class="text-xs text-slate-500 mt-1">Leer lassen für E-Mail-Fallback</p>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" id="setting-maintenance" name="maintenanceMode" class="w-4 h-4 accent-emerald-400 rounded">
+                                    <label for="setting-maintenance" class="text-sm text-slate-300">Wartungsmodus aktivieren</label>
+                                </div>
+                                <button type="submit" class="glass-btn-primary px-6 py-3 rounded-full font-display font-bold">Einstellungen speichern</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Content Tab -->
+                    <div id="admin-tab-content" class="admin-tab-panel hidden" role="tabpanel">
+                        <div class="liquid-glass rounded-[24px] p-6 space-y-6">
+                            <h2 class="font-display font-bold text-xl text-white mb-2">Inhaltsverwaltung</h2>
+                            <div class="space-y-4">
+                                <div class="rounded-xl bg-white/[0.02] border border-white/10 p-4 flex items-center justify-between">
+                                    <div>
+                                        <h3 class="font-display font-bold text-white">Hero-Bereich (Startseite)</h3>
+                                        <p class="text-sm text-slate-400">Hauptüberschrift, Untertitel, CTA-Buttons</p>
+                                    </div>
+                                    <button class="glass-btn-secondary px-4 py-2 rounded-full text-sm">Bearbeiten</button>
+                                </div>
+                                <div class="rounded-xl bg-white/[0.02] border border-white/10 p-4 flex items-center justify-between">
+                                    <div>
+                                        <h3 class="font-display font-bold text-white">Leistungen (Vereine, Firmen, PT, Trainer)</h3>
+                                        <p class="text-sm text-slate-400">Karten, Beschreibungen, Features, Preise</p>
+                                    </div>
+                                    <button class="glass-btn-secondary px-4 py-2 rounded-full text-sm">Bearbeiten</button>
+                                </div>
+                                <div class="rounded-xl bg-white/[0.02] border border-white/10 p-4 flex items-center justify-between">
+                                    <div>
+                                        <h3 class="font-display font-bold text-white">Live-Assistent Fragen &amp; Logik</h3>
+                                        <p class="text-sm text-slate-400">Fragen, Antwortoptionen, Routing-Regeln</p>
+                                    </div>
+                                    <button class="glass-btn-secondary px-4 py-2 rounded-full text-sm">Bearbeiten</button>
+                                </div>
+                                <div class="rounded-xl bg-white/[0.02] border border-white/10 p-4 flex items-center justify-between">
+                                    <div>
+                                        <h3 class="font-display font-bold text-white">Footer &amp; Rechtliches</h3>
+                                        <p class="text-sm text-slate-400">Impressum, Datenschutz, Social Links, Copyright</p>
+                                    </div>
+                                    <button class="glass-btn-secondary px-4 py-2 rounded-full text-sm">Bearbeiten</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Forms Tab -->
+                    <div id="admin-tab-forms" class="admin-tab-panel hidden" role="tabpanel">
+                        <div class="liquid-glass rounded-[24px] p-6 space-y-6">
+                            <h2 class="font-display font-bold text-xl text-white mb-2">Formular-Einreichungen</h2>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm">
+                                    <thead>
+                                        <tr class="text-left text-slate-400 border-b border-white/10">
+                                            <th class="pb-3 font-medium">Datum</th>
+                                            <th class="pb-3 font-medium">Thema</th>
+                                            <th class="pb-3 font-medium">Name</th>
+                                            <th class="pb-3 font-medium">E-Mail</th>
+                                            <th class="pb-3 font-medium">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-forms-table">
+                                        <tr><td colspan="5" class="py-8 text-center text-slate-500">Keine Einreichungen gefunden. Formulardaten werden serverseitig gespeichert (Formspree, Netlify, etc.).</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="flex gap-3">
+                                <button onclick="adminExportForms()" class="glass-btn-secondary px-4 py-2 rounded-full text-sm">Als CSV exportieren</button>
+                                <button onclick="adminClearForms()" class="glass-btn-secondary px-4 py-2 rounded-full text-sm text-red-400 border-red-400/50 hover:bg-red-400/10">Alle löschen</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Updates Tab -->
+                    <div id="admin-tab-updates" class="admin-tab-panel hidden" role="tabpanel">
+                        <div class="liquid-glass rounded-[24px] p-6 space-y-6">
+                            <h2 class="font-display font-bold text-xl text-white mb-2">Updates &amp; Deployment</h2>
+                            <div class="rounded-xl bg-white/[0.02] border border-white/10 p-4 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h3 class="font-display font-bold text-white">Aktuelle Version</h3>
+                                        <p class="text-sm text-slate-400" id="admin-current-version">Lade...</p>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-300 text-xs font-medium" id="admin-version-status">Aktuell</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h3 class="font-display font-bold text-white">GitHub Repository</h3>
+                                        <p class="text-sm text-slate-400">TeamGreis-Group/rmotion (main)</p>
+                                    </div>
+                                    <a href="https://github.com/TeamGreis-Group/rmotion/commits/main" target="_blank" rel="noopener" class="glass-btn-secondary px-4 py-2 rounded-full text-sm">Commits ansehen</a>
+                                </div>
+                            </div>
+                            <div class="flex gap-3">
+                                <button onclick="adminCheckUpdates()" class="glass-btn-primary px-6 py-3 rounded-full font-display font-bold">Jetzt prüfen</button>
+                                <button onclick="adminForceUpdate()" class="glass-btn-secondary px-6 py-3 rounded-full font-display font-bold">Force Reload</button>
+                            </div>
+                            <div class="rounded-xl bg-white/[0.02] border border-white/10 p-4">
+                                <h3 class="font-display font-bold text-white mb-3">Changelog (letzte 5)</h3>
+                                <div id="admin-changelog" class="space-y-2 text-sm text-slate-300">Lade...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Tab -->
+                    <div id="admin-tab-security" class="admin-tab-panel hidden" role="tabpanel">
+                        <div class="liquid-glass rounded-[24px] p-6 space-y-6">
+                            <h2 class="font-display font-bold text-xl text-white mb-2">Sicherheit &amp; Zugriff</h2>
+                            <div class="rounded-xl bg-white/[0.02] border border-white/10 p-4 space-y-4">
+                                <div>
+                                    <h3 class="font-display font-bold text-white mb-2">Admin-Passwort ändern</h3>
+                                    <form id="admin-password-form" class="space-y-3 max-w-md">
+                                        <div>
+                                            <label for="admin-current-password" class="block text-sm font-medium text-slate-300 mb-1.5">Aktuelles Passwort</label>
+                                            <input type="password" id="admin-current-password" name="currentPassword" required class="glass-input w-full px-4 py-3 rounded-xl">
+                                        </div>
+                                        <div>
+                                            <label for="admin-new-password" class="block text-sm font-medium text-slate-300 mb-1.5">Neues Passwort</label>
+                                            <input type="password" id="admin-new-password" name="newPassword" required minlength="12" class="glass-input w-full px-4 py-3 rounded-xl">
+                                        </div>
+                                        <div>
+                                            <label for="admin-confirm-password" class="block text-sm font-medium text-slate-300 mb-1.5">Neues Passwort bestätigen</label>
+                                            <input type="password" id="admin-confirm-password" name="confirmPassword" required class="glass-input w-full px-4 py-3 rounded-xl">
+                                        </div>
+                                        <button type="submit" class="glass-btn-primary px-6 py-3 rounded-full font-display font-bold">Passwort ändern</button>
+                                    </form>
+                                </div>
+                                <div class="pt-4 border-t border-white/10">
+                                    <h3 class="font-display font-bold text-white mb-2">Zwei-Faktor-Authentifizierung (2FA)</h3>
+                                    <p class="text-sm text-slate-400 mb-3">Für erhöhte Sicherheit können Sie 2FA aktivieren. Dies erfordert einen TOTP-Code (z.B. Google Authenticator, Bitwarden) bei der Anmeldung.</p>
+                                    <div class="flex items-center gap-3">
+                                        <input type="checkbox" id="setting-2fa" name="enable2fa" class="w-4 h-4 accent-emerald-400 rounded" disabled>
+                                        <label for="setting-2fa" class="text-sm text-slate-300">2FA aktivieren (erfordert Server-Backend)</label>
+                                    </div>
+                                </div>
+                                <div class="pt-4 border-t border-white/10">
+                                    <h3 class="font-display font-bold text-white mb-2">Sitzungs-Verwaltung</h3>
+                                    <div class="flex gap-3">
+                                        <button onclick="adminLogout()" class="glass-btn-secondary px-4 py-2 rounded-full text-sm">Abmelden</button>
+                                        <button onclick="adminRevokeAllSessions()" class="glass-btn-secondary px-4 py-2 rounded-full text-sm text-red-400 border-red-400/50 hover:bg-red-400/10">Alle Sitzungen widerrufen</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `
+    };
 
         // =========================================================
         // DYNAMIC CONTEXT FIELDS FOR INQUIRY
