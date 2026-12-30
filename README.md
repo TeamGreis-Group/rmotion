@@ -1,8 +1,48 @@
-# rmotion
+# Rinormotion
 
-Repository for the rmotion project.
+Website for Rinormotion: Athletik, Reha und Performance mit Rinor Maxhuni.
 
-Project website: https://sites.google.com/view/rinormotion
+## Lokal starten
+
+Voraussetzung: Node.js 22 oder neuer.
+
+```bash
+npm ci
+npm run build
+npm run preview
+```
+
+Danach die lokale Vorschau unter <http://localhost:4173> öffnen. Zum Beenden im Terminal `Ctrl+C` drücken.
+
+## Prüfen
+
+```bash
+npm test                 # HTML-Prüfung, Build und Playwright-Browser-Tests
+npm run test:a11y        # Barrierefreiheitsprüfung mit axe-core
+npm run check:links      # Lokale Links und Assets
+npm run lighthouse       # Lighthouse-Leistung, Barrierefreiheit und SEO
+```
+
+Pull Requests und Änderungen an `main` starten die GitHub-Actions-Pipeline. Sie prüft HTML, Build, Browser- und Accessibility-Tests, Links, Lighthouse sowie Sicherheitslücken; die Playwright-Suite läuft mit Node.js 22 und 24.
+
+## Website-Inhalte und Veröffentlichung
+
+- Seiten, Navigation und Texte: `index.html`
+- Eigene Styles: `src/styles.css`
+- Rinors Porträt: `assets/rinor-portrait-640.webp`
+- Service-Worker-Cache: `sw.js`
+
+Für lokale Inhalts- oder Style-Änderungen `npm run build` und anschließend `npm run preview` ausführen. Änderungen werden nach einem erfolgreichen Merge auf `main` automatisch über GitHub Pages veröffentlicht. Der Service Worker zeigt die neue Version beim nächsten Besuch an; nicht abgesendete Kontaktformular-Eingaben bleiben dabei erhalten.
+
+## Kontaktanfragen empfangen
+
+Das Kontaktformular sendet keine Daten an einen Online-Dienst und speichert keine Anfragen. Nach dem Ausfüllen wird ein vorausgefüllter E-Mail-Entwurf an `kontakt@rinormotion.de` erstellt. Der Besucher muss den Entwurf in seinem E-Mail-Programm öffnen und selbst absenden. Wenn kein E-Mail-Programm eingerichtet ist, kann der Versand nicht abgeschlossen werden.
+
+Anfragen landen nicht im Website-Adminbereich. Der frühere clientseitige `/admin`-Demo-Bildschirm wurde entfernt, weil er keine echte serverseitige Anmeldung bot. Ein Adminbereich sollte erst mit einem geschützten Backend wieder eingerichtet werden.
+
+## Sicherheit und Hosting
+
+Die Website setzt eine Content-Security-Policy als HTML-Meta-Policy. Zusätzliche HTTP-Sicherheitsheader stehen in `nginx.conf` für Nginx/YunoHost-Deployments. Diese Nginx-Einstellungen wirken nur, wenn sie auf dem Webserver tatsächlich eingebunden sind; GitHub Pages übernimmt sie nicht. Wegen der bestehenden Inline-Skripte erlaubt die Policy `unsafe-inline`, aber nicht `unsafe-eval`.
 
 ## Browser updates
 
