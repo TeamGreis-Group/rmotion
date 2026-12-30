@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "npx tailwindcss -i ./src/styles.css -o ./dist/styles.css --watch",
+    "preview": "serve -s . -l 4173",
     "build:css": "npx tailwindcss -i ./src/styles.css -o ./dist/styles.css --minify",
     "build:icons": "node scripts/build-inline-icons.js",
     "build": "npm run build:css && npm run build:icons",

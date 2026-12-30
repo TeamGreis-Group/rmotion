@@ -1,94 +1,104 @@
-# TeamGreis Proprietary Commercial License (TG-PCL-1.0)
+# TeamGreis Proprietary Commercial License (TG-PCL-2.0)
 
-**Version:** 1.0  
-**Effective date:** 30 November 2026  
+**Version:** 2.0  
 **Project:** rmotion  
-**Copyright notice:** See [COPYRIGHT.md](COPYRIGHT.md).
-
-> IMPORTANT: This is a project-specific proprietary license draft, not legal advice. It should be reviewed and signed by the relevant rights holders and parties before commercial reliance.
+**Licensor:** Felix Greis, a natural person and member of the developer group TeamGreis-Group  
+**Licensee:** Rinor Maxhuni  
+**Effective date:** the date of the last signature below  
+**Copyright notice:** see [COPYRIGHT.md](COPYRIGHT.md)
 
 ## 1. Definitions
 
-1. **"Code"** means the source code and object code of rmotion that is owned by, or for which the relevant rights have been validly licensed to, Felix Greis and/or TeamGreis, together with project documentation and other materials expressly identified as covered by this license.
-2. **"Rights Holders"** means Felix Greis and TeamGreis, to the extent each actually owns or controls the relevant rights. "TeamGreis" is a project/team designation and is not, by itself, a separate legal person.
-3. **"Authorized Parties"** means only:
-   - Felix Greis;
-   - TeamGreis, meaning the project/team operated by Felix Greis and persons acting with his authorization; and
-   - Rinor Maxhuni.
-4. **"Contribution"** means a modification, addition, or other material submitted or created for the project by a person other than the relevant Rights Holder.
-5. **"Derivative Work"** means a work based on or incorporating the Code, including modified versions.
+1. **“Licensor”** means Felix Greis personally. **“TeamGreis-Group”** is a group of developers. It is expressly not a company or business enterprise and not a registered association (eingetragener Verein). It is not a party to this License and holds no rights under it. This License is granted by Felix Greis alone.
+2. **“Licensee”** means Rinor Maxhuni personally.
+3. **“Software”** means the source code, object code, documentation and other materials of rmotion contained in the repository https://github.com/teamgreis/rmotion at the Effective Date, together with all Updates, in each case only to the extent the Licensor owns or controls the necessary rights.
+4. **“Update”** means any fix, improvement or new version of rmotion that the Licensor provides to the Licensee or publishes in that repository.
+5. **“Derivative Work”** means any modification, adaptation, translation or other work based on or incorporating the Software.
+6. **“Contribution”** means any material that the Licensee submits to the Licensor or to that repository for inclusion in rmotion.
+7. **“Team Member”** means a natural person whom the Licensor has authorized in text form (for example by email) to work on rmotion.
+8. **“Third-Party Component”** means any material that is subject to the rights or license terms of a third party.
 
-## 2. Ownership and reservation of rights
+## 2. Ownership
 
-1. The Code and all rights in it remain with their respective Rights Holders. This license does not sell, assign, transfer, or otherwise convey ownership of the Code to an Authorized Party.
-2. In particular, Rinor Maxhuni receives permissions to use the Code under this license, but does not acquire ownership of the pre-existing Code or the Rights Holders' copyright.
-3. All rights not expressly granted in this license are reserved by the relevant Rights Holders.
-4. Copyright authorship and ownership of Contributions are determined by applicable law and the facts of their creation. This license does not purport to transfer rights in a Contribution that its author does not own or have authority to license. Any assignment or exclusive transfer of rights in Contributions must be agreed separately in a legally effective written agreement.
+1. No ownership or authorship is transferred by this License. It grants rights of use only.
+2. All rights not expressly granted are reserved. The Licensor’s own right to use and license the Software is not limited.
 
-## 3. License grant to Authorized Parties
+## 3. Grant to the Licensee
 
-Subject to this license and Rinor Maxhuni's express acceptance of this grant, the Rights Holders grant each Authorized Party a worldwide, perpetual, non-exclusive, royalty-free license, for the duration of the relevant rights, to:
+3.1 The Licensor grants the Licensee a non-exclusive, worldwide, royalty-free and perpetual license, lasting as long as the underlying rights and subject to Section 10, to use the Software for private, internal, educational and commercial purposes, namely to:
 
-- access, run, execute, and use the Code for private, internal, educational, and commercial purposes;
-- inspect, copy, reproduce, and store the Code;
-- modify, adapt, translate, port, integrate, and create Derivative Works;
-- compile, package, host, offer, market, distribute, publish, and otherwise make the Code and Derivative Works available;
-- sell, license, rent, provide as a service, or otherwise commercially exploit the Code and Derivative Works; and
-- authorize customers and end users to use copies or services supplied by an Authorized Party, to the extent reasonably necessary for that supply and subject to the ownership and attribution provisions of this license.
+1. run, inspect, store and reproduce it;
+2. modify, adapt, translate and port it, integrate it with other software and create Derivative Works;
+3. compile and package it;
+4. distribute, publish and make it or Derivative Works available, including by hosting or as a service; and
+5. sell, rent or license copies of it or of Derivative Works as part of the Licensee’s own products or services.
 
-The permissions above apply only to rights controlled by the Rights Holders. They do not override third-party licenses or grant rights in third-party materials.
+3.2 The Licensee may grant customers and end users a non-exclusive right to use what he supplies to them, to the extent necessary for that supply. Where source code is supplied, the recipient may use and adapt it for its own purposes only and may not redistribute or sublicense it.
 
-### 3.1 Voluntary updates by Felix Greis
+3.3 The Licensee may have employees and contractors exercise these rights solely on his behalf. He is responsible for their compliance. They receive no rights of their own.
 
-Felix Greis may, at his own discretion, create, improve, maintain, or publish updates, fixes, and new versions of rmotion. If Felix Greis voluntarily makes such an update available to Rinor Maxhuni or publishes it as part of this rmotion project, the update is included in the Code covered by this license, and Rinor Maxhuni may exercise the permissions in Section 3 in relation to that update, subject to any applicable third-party license terms.
+3.4 This License may not be assigned or transferred without the Licensor’s prior consent in text form. Apart from Sections 3.2 and 3.3, no sublicenses may be granted.
 
-Felix Greis is not obliged by this license to develop, complete, publish, deliver, or continue providing any update, feature, maintenance, technical support, response time, or future version. The voluntary provision of one or more updates does not create an ongoing maintenance or support obligation and does not change the minimum license term in Section 7.
+## 4. Team Members
 
-## 4. Conditions
+A Team Member may use and modify the Software only for the Licensor’s purposes and within the scope of the Licensor’s authorization. The Licensor may withdraw that authorization at any time. This License gives a Team Member no independent or continuing right.
 
-Every Authorized Party exercising the license must:
+## 5. Updates, support and maintenance
 
-1. retain existing copyright, attribution, and license notices in source distributions, where technically reasonable;
-2. include a copy of this license with any redistribution of the Code or a Derivative Work in source form;
-3. clearly identify substantial modifications made by that party, without implying that the Rights Holders authored those modifications;
-4. not remove or falsify notices identifying the Rights Holders or claim ownership of pre-existing Code; and
-5. ensure that any customer or end-user terms do not purport to transfer ownership of the Rights Holders' pre-existing Code.
+Updates are part of the Software. The Licensor is not obliged to develop, complete, deliver or continue any Update, feature, maintenance, support or future version. Providing Updates voluntarily creates no such obligation.
 
-An Authorized Party may charge fees and set commercial terms for its own products, services, support, hosting, or distributions. No payment is owed to the Rights Holders solely because an Authorized Party exercises the permissions granted here, unless the parties separately agree otherwise in writing.
+## 6. Conditions
 
-## 5. No general public license
+The Licensee shall:
 
-This is not an open-source or public license. No person other than an Authorized Party receives permission to use, modify, distribute, or commercially exploit the Code merely by receiving a copy, viewing the repository, or accessing the project website.
+1. keep existing copyright, attribution and license notices;
+2. include a copy of this License with any source code he passes on, as notice of the limits that apply to it;
+3. mark substantial modifications as his own, without implying that the Licensor made or endorses them;
+4. not claim ownership of the Software;
+5. ensure that his terms with customers and end users respect Section 3.2 and transfer no ownership; and
+6. comply with the license terms of all Third-Party Components.
 
-An Authorized Party may supply copies to customers or end users under Section 3, but may not represent that the Code is generally available under an unrestricted public license or grant third parties broader rights than the Authorized Party is permitted to grant.
+The Licensee may set his own prices and terms for his products and services. No royalty or revenue share is owed to the Licensor unless agreed separately in writing.
 
-## 6. Contributions and third-party components
+## 7. Contributions
 
-1. A Contribution remains subject to the rights of its author or other lawful rights holder unless those rights are separately transferred in writing.
-2. By submitting a Contribution, the contributor confirms that they have the right to submit it and identify any third-party code, assets, or dependencies included in it.
-3. No Contribution is automatically assigned to Felix Greis or TeamGreis by this license. The parties should execute a separate contributor agreement if exclusive rights or assignment are intended.
-4. Components governed by third-party licenses remain governed by those licenses. Their notices and license terms take precedence where applicable.
+1. The Licensee keeps the rights in his Contributions.
+2. By submitting a Contribution, he grants the Licensor a non-exclusive, worldwide, royalty-free and perpetual right to use, modify, distribute, sublicense and commercially exploit it in any manner known at the time of submission.
+3. He confirms that he is entitled to grant this right, and he shall identify all Third-Party Components contained in the Contribution.
+4. Modifications that the Licensee does not submit are not Contributions. This License grants the Licensor no rights in them.
 
-## 7. Term and termination
+## 8. No public license
 
-This license is effective for an Authorized Party when the relevant Rights Holder grants it and that party accepts it. The grant to Rinor Maxhuni is intended to guarantee him the permissions in Section 3 at least through 1 January 2028 (inclusive). Once Rinor Maxhuni has accepted the grant, the relevant Rights Holder shall not revoke or terminate his license for convenience before that date. The license continues perpetually after that date and may not be revoked for convenience while he complies with its terms, subject to mandatory applicable law.
+This is not an open-source or public license. Obtaining or viewing a copy of the Software grants no rights beyond those which this License, a valid sublicense under Section 3.2, mandatory law or the terms of the hosting platform (in particular GitHub’s Terms of Service for public repositories) provide.
 
-If an Authorized Party materially breaches this license and fails to remedy the breach within 30 days after receiving written notice describing it, the relevant Rights Holder may terminate that party's license. This breach remedy is not restricted by the minimum period above. Termination does not affect rights that cannot legally be terminated or rights already granted to downstream customers for copies lawfully supplied before termination, provided those customers comply with their applicable terms.
+## 9. Names and marks
 
-## 8. Disclaimer and limitation of liability
+No right is granted to use the names “TeamGreis”, “TeamGreis-Group” or “rmotion”, or any logo of the Licensor, as the Licensee’s own brand. Accurate references to the origin of the Software are permitted.
 
-To the maximum extent permitted by applicable law, the Code is provided "as is", without warranties that it is error-free, fit for a particular purpose, secure, or non-infringing. Nothing in this license excludes or limits liability where such exclusion or limitation is prohibited by law, including liability for intent, gross negligence, injury to life, body or health, or mandatory statutory liability.
+## 10. Term and termination
 
-## 9. Governing law and jurisdiction
+1. The license cannot be terminated for convenience.
+2. The Licensor may terminate it for good cause, in particular if the Licensee materially breaches this License and does not remedy the breach within 30 days after receiving notice in text form that describes it. No remedy period is required where the law does not require one.
+3. On termination, the Licensee shall stop exercising the rights granted and delete the source code in his possession, except where the law requires retention.
+4. Use rights lawfully granted to customers and end users before termination remain in force as long as they comply with their terms.
+5. Sections 2, 7, 11 and 12 survive termination.
 
-This license is governed by the laws of the Federal Republic of Germany, excluding conflict-of-law rules. Where legally permissible, the courts at the Rights Holder's place of residence or registered office shall have jurisdiction. Mandatory consumer and other statutory jurisdiction rules remain unaffected.
+## 11. Warranty and liability
 
-## 10. Entire agreement and changes
+1. The Software is provided free of charge and in its current state. No particular quality, fitness for purpose, freedom from errors or security is promised.
+2. The Licensor is liable for defects in title or quality only if he fraudulently conceals them.
+3. Otherwise, the Licensor is liable only for intent and gross negligence.
+4. The limitations in this Section do not apply to injury to life, body or health caused by at least negligence, to assumed guarantees, or to any other liability that cannot be limited by law.
+5. The Licensee is solely responsible for the products and services he offers to third parties, including their compliance with applicable law.
 
-This document states the license terms for the Code covered by it. Changes or additional grants must be made in writing by the relevant Rights Holder and the affected Authorized Party. If a provision is invalid, the remaining provisions remain effective; the invalid provision shall be replaced by a valid provision that most closely reflects its intended purpose.
+## 12. Final provisions
 
----
+1. German law applies, excluding the UN Convention on Contracts for the International Sale of Goods. Mandatory statutory rights, including those under Sections 69d and 69e of the German Copyright Act (UrhG), remain unaffected.
+2. This License is the entire agreement on its subject. Once signed, it replaces any earlier version, including TG-PCL-1.0, between the parties. Rights already granted to third parties remain unaffected.
+3. Amendments, including of this clause, must be made in text form and agreed by both parties. Individual agreements take precedence.
+4. If any provision is invalid, the remaining provisions remain effective and the statutory rules apply in its place.
+5. The Licensee’s rights continue to bind the Licensor’s heirs and legal successors.
 
-**Rights Holder contact:** Felix Greis / TeamGreis  
-**Project website:** https://sites.google.com/view/rinormotion  
+
+**Contact:** Felix Greis, TeamGreis-Group, team.greis@icloud.com  
 **Repository:** https://github.com/teamgreis/rmotion

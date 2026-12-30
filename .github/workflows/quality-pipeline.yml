@@ -7,6 +7,7 @@ on:
       - "index.html"
       - "404.html"
       - "sw.js"
+      - "assets/**"
       - "src/**"
       - "scripts/**"
       - "tests/**"
@@ -22,6 +23,7 @@ on:
       - "index.html"
       - "404.html"
       - "sw.js"
+      - "assets/**"
       - "src/**"
       - "scripts/**"
       - "tests/**"
@@ -35,7 +37,6 @@ on:
 
 permissions:
   contents: read
-  checks: write
   security-events: write
 
 concurrency:
@@ -88,13 +89,17 @@ jobs:
       - run: npm run test:a11y
 
   playwright:
-    name: Browser Tests (Playwright)
+    name: Browser Tests (Node ${{ matrix.node-version }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ["22", "24"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: ${{ matrix.node-version }}
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run build
@@ -142,7 +147,7 @@ jobs:
           format: sarif
           output: trivy.sarif
           severity: CRITICAL,HIGH
-          exit-code: "0"
+          exit-code: "1"
           ignore-unfixed: true
       - name: Upload Trivy results
         if: always()

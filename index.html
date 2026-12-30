@@ -1,3 +1,757 @@
+<!DOCTYPE html>
+<html lang="de" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Rinormotion — Athletik, Reha &amp; Performance | Liquid Glass Edition</title>
+    <meta name="description" content="Ganzheitliche Sportwissenschaft und Sportphysiotherapie: Athletik, Reha und Performance mit Rinor Maxhuni für Vereine, Unternehmen und 1:1-Coaching.">
+    <meta name="theme-color" content="#090A0F">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+
+    <!-- Performance: Preload critical assets -->
+    <link rel="preload" href="./dist/styles.css" as="style">
+    <link rel="preload" href="./dist/inline-icons.js" as="script">
+
+    <!-- Performance: Critical CSS inlined, full CSS loaded async -->
+    <style>
+/* Critical CSS - Above-the-fold styles inlined for fastest FCP/LCP */
+*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}
+:root{--glass-bg:rgba(255,255,255,.028);--glass-bg-hover:rgba(255,255,255,.065);--glass-border-top:rgba(255,255,255,.22);--glass-border-left:rgba(255,255,255,.14);--glass-border-bottom:rgba(255,255,255,.04);--glass-border-right:rgba(255,255,255,.06)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,:before,:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",sans-serif;background:#090A0F;color:#E2E8F0;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.skip-link{position:absolute;top:-100%;left:50%;transform:translateX(-50%);background:var(--glass-bg);border:1px solid var(--glass-border-top);color:#fff;padding:.75rem 1.5rem;border-radius:9999px;font-weight:600;font-size:.875rem;z-index:9999;transition:top .2s ease}
+.skip-link:focus{top:1rem;outline:none;box-shadow:0 0 0 3px rgba(248, 113, 113,.5)}
+:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(248, 113, 113,.6)}
+.nav-pill:focus-visible,.mobile-dock-btn:focus-visible{box-shadow:0 0 0 3px rgba(248, 113, 113,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+.nav-pill,.mobile-dock-btn{color:#e2e8f0}
+.header-brand{background:#020617}
+.header-brand-badge{color:#020617}
+.header-brand-name{color:#fff}
+.header-brand-accent{color:#FCA5A5}
+.header-brand-subtitle{color:#cbd5e1}
+.glass-pill-bar{background:linear-gradient(180deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.02) 100%);border-top:1px solid rgba(255,255,255,.18);border-left:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.04);border-right:1px solid rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(255,255,255,.03),0 8px 32px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.04);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
+.liquid-glass{background:linear-gradient(145deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.015) 100%);border-top:1px solid rgba(255,255,255,.22);border-left:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.04);border-right:1px solid rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.02),0 12px 40px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.03);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%)}
+.liquid-glass-interactive{position:relative;transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s ease}
+.liquid-glass-interactive:before{content:"";position:absolute;inset:0;background:radial-gradient(450px circle at var(--mouse-x,50%) var(--mouse-y,50%),rgba(248, 113, 113,.12),rgba(34,211,238,.06) 40%,transparent 75%);opacity:0;transition:opacity .35s ease;pointer-events:none;z-index:1}
+.liquid-glass-interactive:hover:before{opacity:1}
+.liquid-glass-interactive:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(255,255,255,.03),0 20px 50px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08),0 0 30px rgba(248, 113, 113,.15)}
+.spatial-view{animation:spatialEnter .42s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes spatialEnter{0%{opacity:0;transform:translateY(14px) scale(.988);filter:blur(5px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes slide-up{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.spatial-view{animation:none}.animate-pulse{animation:none}}
+.glass-btn-primary{background:linear-gradient(135deg,#EF4444 0%,#DC2626 50%,#B91C1C 100%);border:1px solid rgba(255,255,255,.15);color:#ffffff;font-weight:700;transition:all .2s cubic-bezier(.16,1,.3,1);box-shadow:0 4px 16px rgba(220, 38, 38,.35),inset 0 1px 0 rgba(255,255,255,.25),0 0 0 1px rgba(255,255,255,.05)}
+.glass-btn-secondary{background:linear-gradient(145deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.015) 100%);border:1px solid rgba(255,255,255,.12);color:#fff;transition:all .2s cubic-bezier(.16,1,.3,1)}
+.glass-input{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);color:#E2E8F0;transition:all .2s ease}
+.glass-input:focus{outline:none;background:rgba(255,255,255,.06);border-color:rgba(248, 113, 113,.55);box-shadow:0 0 0 3px rgba(248, 113, 113,.15)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+    <link rel="stylesheet" href="./dist/styles.css">
+
+    <!-- Performance: Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            let hadServiceWorkerController = Boolean(navigator.serviceWorker.controller);
+            let isReloadingForUpdate = false;
+
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                if (!hadServiceWorkerController) {
+                    hadServiceWorkerController = true;
+                    return;
+                }
+
+                const hasFormDraft = Array.from(
+                    document.querySelectorAll('#glass-inquiry-form input, #glass-inquiry-form textarea, #glass-inquiry-form select')
+                ).some((field) => {
+                    if (field.tagName === 'SELECT') return field.selectedIndex > 0;
+                    return field.value.trim() !== '';
+                });
+
+                if (hasFormDraft) {
+                    if (document.getElementById('service-worker-update-notice')) return;
+                    const notice = document.createElement('div');
+                    notice.id = 'service-worker-update-notice';
+                    notice.setAttribute('role', 'status');
+                    notice.className = 'fixed bottom-20 left-4 right-4 z-[100] mx-auto max-w-lg rounded-2xl border border-white/20 bg-slate-950 p-4 text-sm text-white shadow-2xl';
+
+                    const message = document.createElement('p');
+                    message.textContent = 'Eine neue Version ist verfügbar. Aktualisiere nach dem Senden deiner Anfrage.';
+                    notice.appendChild(message);
+
+                    const updateButton = document.createElement('button');
+                    updateButton.type = 'button';
+                    updateButton.className = 'mt-3 rounded-full bg-red-300 px-4 py-2 font-semibold text-slate-950';
+                    updateButton.textContent = 'Jetzt aktualisieren';
+                    updateButton.addEventListener('click', () => window.location.reload());
+                    notice.appendChild(updateButton);
+
+                    document.body.appendChild(notice);
+                    return;
+                }
+
+                if (!isReloadingForUpdate) {
+                    isReloadingForUpdate = true;
+                    window.location.reload();
+                }
+            });
+
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+                    .then((reg) => {
+                        return reg.update().then(() => {
+                            console.log('Service worker update check complete:', reg.scope);
+                        });
+                    })
+                    .catch((err) => {
+                        console.error('Service worker registration/update failed:', err);
+                    });
+            });
+        }
+    </script>
+
+    <script>
+        // Base path for deployment (injected at build time: '/' for root, '/rmotion/' for GitHub Pages)
+        const BASE_PATH = '/';
+
+        // Route configuration with metadata for SEO and browser history
+        const routeConfig = {
+            home: {
+                title: 'Rinormotion — Athletik, Reha & Performance | Liquid Glass Edition',
+                description: 'Ganzheitliche Sportwissenschaft & Sportphysiotherapie unter der Leitung von Rinor Maxhuni. Maßgeschneiderte Systeme für Sportvereine, zukunftsorientierte Unternehmen und 1:1 Performance.',
+                canonical: BASE_PATH
+            },
+            vereine: {
+                title: 'Vereine & Mannschaften — Athletik, Diagnostik & Prävention | Rinormotion',
+                description: 'Sportwissenschaftliche Athletik- & Schnelligkeitstraining, objektive Leistungsdiagnostik sowie strukturierte Verletzungsprävention (Return-to-Play) für Fußball, Handball, Basketball & Leichtathletik.',
+                canonical: BASE_PATH + 'vereine'
+            },
+            firmen: {
+                title: 'Firmen & Corporate Health — BGM, MedX & Active Breaks | Rinormotion',
+                description: 'Modernes Betriebliches Gesundheitsmanagement für Arbeitgeber: Medizinisches MedX-Rückenkonzept direkt vor Ort, Active Breaks, Ergonomie-Coaching & Krankenkassen-finanzierte Präventionskurse.',
+                canonical: BASE_PATH + 'firmen'
+            },
+            'personal-training': {
+                title: '1:1 Personal Training & Sportphysiotherapie | Rinormotion',
+                description: 'Kompromisslose Einzelbetreuung für ambitionierte Athleten, Führungskräfte und Klienten nach Verletzungen. Return-to-Sport, Maximalkraft, Schmerzfreiheit & Mobility.',
+                canonical: BASE_PATH + 'personal-training'
+            },
+            'trainer-werden': {
+                title: 'Trainer werden — Karriere & Academy im Rinormotion Netzwerk',
+                description: 'Für Sportstudierende, Physiotherapeuten und ambitionierte Coaches: Direktes Mentoring durch Rinor Maxhuni, Praxiseinsätze bei Vereinen & Firmen sowie flexible Honorar- und Minijob-Modelle.',
+                canonical: BASE_PATH + 'trainer-werden'
+            },
+            kontakt: {
+                title: 'Kontakt & Projektanfrage | Rinormotion',
+                description: 'Direkter Kontakt zu Rinor Maxhuni. Wähle dein Thema – das Formular passt sich automatisch an. WhatsApp, Telefon, E-Mail oder Projektanfrage.',
+                canonical: BASE_PATH + 'kontakt'
+            },
+        };
+
+        // Parse route from URL (supports both hash and clean URLs)
+        function parseRouteFromUrl() {
+            const path = window.location.pathname.replace(/^\//, '') || 'home';
+            const hash = window.location.hash.replace(/^#/, '').split(/[?#]/, 1)[0];
+            // Priority: hash > pathname > default
+            const route = hash || path;
+            if (!routeConfig[route]) {
+                history.replaceState(null, '', BASE_PATH);
+                return 'home';
+            }
+            return route;
+        }
+
+        // Update document title, meta description, and canonical URL
+        function updateDocumentMeta(route) {
+            const config = routeConfig[route] || routeConfig.home;
+            document.title = config.title;
+
+            let descMeta = document.querySelector('meta[name="description"]');
+            if (!descMeta) {
+                descMeta = document.createElement('meta');
+                descMeta.name = 'description';
+                document.head.appendChild(descMeta);
+            }
+            descMeta.content = config.description;
+
+            let canonicalLink = document.querySelector('link[rel="canonical"]');
+            if (!canonicalLink) {
+                canonicalLink = document.createElement('link');
+                canonicalLink.rel = 'canonical';
+                document.head.appendChild(canonicalLink);
+            }
+            canonicalLink.href = window.location.origin + config.canonical;
+        }
+
+        // Navigate with History API support
+        function navigate(route, pushState = true) {
+            if (!routeConfig[route] || !views[route]) route = 'home';
+            activeRoute = route;
+
+            if (pushState) {
+                const config = routeConfig[route] || routeConfig.home;
+                const url = config.canonical === BASE_PATH ? BASE_PATH : config.canonical;
+                history.pushState({ route }, '', url);
+            }
+
+            updateDocumentMeta(route);
+            renderRoute(route);
+        }
+
+        // Render route content and update UI
+        function renderRoute(route, shouldMoveFocus = true) {
+            if (!routeConfig[route] || !views[route]) route = 'home';
+            const viewport = document.getElementById('app-viewport');
+            viewport.innerHTML = views[route]();
+
+            // Update Desktop Nav Active
+            document.querySelectorAll('.nav-pill').forEach(pill => {
+                if (pill.dataset.route === route) {
+                    pill.classList.add('bg-white/15', 'text-white', 'shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]');
+                    pill.setAttribute('aria-current', 'page');
+                    pill.classList.remove('text-slate-400', 'hover:text-white');
+                } else {
+                    pill.classList.remove('bg-white/15', 'text-white', 'shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]');
+                    pill.removeAttribute('aria-current');
+                    pill.classList.add('text-slate-400', 'hover:text-white');
+                }
+            });
+
+            // Update Mobile Dock Active (tabs pattern)
+            document.querySelectorAll('.mobile-dock-btn').forEach(btn => {
+                if (btn.dataset.route === route) {
+                    btn.classList.add('bg-white/15', 'text-red-300', 'shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]');
+                    btn.setAttribute('aria-selected', 'true');
+                    btn.classList.remove('text-slate-400');
+                } else {
+                    btn.classList.remove('bg-white/15', 'text-red-300', 'shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]');
+                    btn.setAttribute('aria-selected', 'false');
+                    btn.classList.add('text-slate-400');
+                }
+            });
+
+            // Focus management: move focus to main content after navigation
+            const mainContent = document.querySelector('main[id="app-viewport"] > .spatial-view, main[id="app-viewport"] > section, main[id="app-viewport"] > div');
+            if (mainContent && shouldMoveFocus) {
+                mainContent.setAttribute('tabindex', '-1');
+                mainContent.focus({ preventScroll: true });
+            }
+
+            if (route === 'home') {
+                updateAssistantUI();
+            } else if (route === 'kontakt') {
+                selectContextPill(selectedInquiryTopic);
+                if (selectedPackageNote) {
+                    const msgBox = document.getElementById('inquiry-message-box');
+                    if (msgBox) msgBox.value = selectedPackageNote;
+                    selectedPackageNote = '';
+                }
+            }
+
+            renderIcons();
+            bindSpecularGlassTracking();
+            window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+
+        }
+
+        // Delegated click handler for navigation links (anchors with data-route)
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('[data-route]');
+            if (link && (link.tagName === 'A' || link.tagName === 'BUTTON')) {
+                e.preventDefault();
+                navigate(link.dataset.route);
+            }
+        });
+
+        window.addEventListener('popstate', () => {
+            navigate(parseRouteFromUrl(), false);
+        });
+
+        // Inline icon renderer (replaces lucide.createIcons)
+        function renderIcons(root = document) {
+            if (!window.InlineIcons) return;
+            root.querySelectorAll('[data-lucide]').forEach(el => {
+                const name = el.getAttribute('data-lucide');
+                const svg = window.InlineIcons[name];
+                if (svg) {
+                    // Preserve classes and attributes
+                    const classes = el.className;
+                    const style = el.style.cssText;
+                    const ariaHidden = el.getAttribute('aria-hidden');
+                    el.outerHTML = svg.replace('<svg ', `<svg class="${classes}" style="${style}" ${ariaHidden ? `aria-hidden="${ariaHidden}"` : ''} `);
+                }
+            });
+        }
+
+        // Reduced motion preference
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => {
+            prefersReducedMotion = e.matches;
+        });
+    </script>
+
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.028);
+            --glass-bg-hover: rgba(255, 255, 255, 0.065);
+            --glass-border-top: rgba(255, 255, 255, 0.22);
+            --glass-border-left: rgba(255, 255, 255, 0.14);
+            --glass-border-bottom: rgba(255, 255, 255, 0.04);
+            --glass-border-right: rgba(255, 255, 255, 0.06);
+        }
+
+        body {
+            background-color: #090A0F;
+            color: #E2E8F0;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* =========================================================
+           AMBIENT REFRACTION ORBS (Interactive Light Background)
+        ========================================================= */
+        @keyframes floatOrb1 {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            33% { transform: translate3d(8vw, 5vh, 0) scale(1.1); }
+            66% { transform: translate3d(-5vw, 9vh, 0) scale(0.92); }
+        }
+        @keyframes floatOrb2 {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(-8vw, -6vh, 0) scale(1.15); }
+        }
+        @keyframes floatOrb3 {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(6vw, -7vh, 0) scale(1.08); }
+        }
+
+        .ambient-orb-1 { animation: floatOrb1 24s ease-in-out infinite; }
+        .ambient-orb-2 { animation: floatOrb2 28s ease-in-out infinite; }
+        .ambient-orb-3 { animation: floatOrb3 20s ease-in-out infinite; }
+
+        /* =========================================================
+           APPLE VISIONOS LIQUID GLASS / TRANSLUCENT ACRYLIC
+        ========================================================= */
+        .liquid-glass {
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.042) 0%,
+                rgba(255, 255, 255, 0.018) 50%,
+                rgba(255, 255, 255, 0.008) 100%
+            );
+            backdrop-filter: blur(32px) saturate(200%);
+            -webkit-backdrop-filter: blur(32px) saturate(200%);
+            border-top: 1px solid var(--glass-border-top);
+            border-left: 1px solid var(--glass-border-left);
+            border-right: 1px solid var(--glass-border-right);
+            border-bottom: 1px solid var(--glass-border-bottom);
+            box-shadow:
+                0 24px 60px -15px rgba(0, 0, 0, 0.7),
+                inset 0 1px 1px 0 rgba(255, 255, 255, 0.16);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                        background 0.35s ease,
+                        box-shadow 0.35s ease,
+                        border-color 0.35s ease;
+        }
+
+        .liquid-glass-interactive {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* Mouse-Tracking Specular Sheen */
+        .liquid-glass-interactive::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(248, 113, 113, 0.12),
+                rgba(34, 211, 238, 0.06) 40%,
+                transparent 75%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .liquid-glass-interactive:hover::before {
+            opacity: 1;
+        }
+
+        .liquid-glass-interactive:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.075) 0%,
+                rgba(255, 255, 255, 0.032) 50%,
+                rgba(255, 255, 255, 0.015) 100%
+            );
+            border-top-color: rgba(255, 255, 255, 0.35);
+            border-left-color: rgba(255, 255, 255, 0.24);
+            box-shadow:
+                0 32px 70px -15px rgba(0, 0, 0, 0.8),
+                0 0 35px -8px rgba(248, 113, 113, 0.2),
+                inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.26);
+        }
+
+        .liquid-glass-interactive:active {
+            transform: scale(0.985);
+        }
+
+        /* Floating Navigation Pill & Dock */
+        .glass-pill-bar {
+            background: rgba(13, 17, 26, 0.52);
+            backdrop-filter: blur(36px) saturate(210%);
+            -webkit-backdrop-filter: blur(36px) saturate(210%);
+            border-top: 1px solid rgba(255, 255, 255, 0.24);
+            border-left: 1px solid rgba(255, 255, 255, 0.14);
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow:
+                0 22px 50px -12px rgba(0, 0, 0, 0.8),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+        }
+
+        /* Luminous Glass Buttons */
+        .glass-btn-primary {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.95) 0%, rgba(153, 27, 27, 0.9) 100%);
+            backdrop-filter: blur(16px);
+            border-top: 1px solid rgba(255, 255, 255, 0.6);
+            border-left: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 12px 32px -6px rgba(220, 38, 38, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 40px -6px rgba(248, 113, 113, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.75);
+            filter: brightness(1.05);
+        }
+        .glass-btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        .glass-btn-secondary {
+            background: rgba(255, 255, 255, 0.035);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            border-left: 1px solid rgba(255, 255, 255, 0.12);
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-top-color: rgba(255, 255, 255, 0.38);
+            transform: translateY(-2px);
+        }
+
+        /* Glass Form Inputs */
+        .glass-input {
+            background: rgba(255, 255, 255, 0.025);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top-color: rgba(255, 255, 255, 0.18);
+            color: #E2E8F0;
+            transition: all 0.25s ease;
+        }
+        .glass-input::placeholder { color: rgba(148, 163, 184, 0.5); }
+        .glass-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(248, 113, 113, 0.55);
+            box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.15);
+        }
+        .glass-input option { background-color: #0D111A; color: #E2E8F0; }
+
+        /* Spatial Page Entrance Animation */
+        @keyframes spatialEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(14px) scale(0.988);
+                filter: blur(5px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+        .spatial-view { animation: spatialEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        /* Custom smooth scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #090A0F; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.24); }
+
+        /* Accessibility: Skip link */
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border-top);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            z-index: 9999;
+            transition: top 0.2s ease;
+        }
+        .skip-link:focus {
+            top: 1rem;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.5);
+        }
+
+        /* Accessibility: Focus visible */
+        :focus:not(:focus-visible) { outline: none; }
+        :focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.6);
+        }
+
+        /* Accessibility: Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .spatial-view { animation: none; }
+            .animate-pulse { animation: none; }
+        }
+
+        /* Accessibility: High contrast focus for nav pills */
+        .nav-pill:focus-visible,
+        .mobile-dock-btn:focus-visible {
+            box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.6), inset 0 1px 0 rgba(255,255,255,0.3);
+        }
+    </style>
+
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-red-400 selection:text-obsidian">
+
+    <!-- Skip to main content link -->
+    <a href="#app-viewport" class="skip-link">Zum Hauptinhalt springen</a>
+
+    <!-- =========================================================
+         FIXED AMBIENT ATMOSPHERIC BACKGROUND (LIGHT REFRACTION)
+    ========================================================= -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,#111827_0%,#090A0F_70%)]"></div>
+        <!-- Red Glow Orb (Top Left) -->
+        <div class="ambient-orb-1 absolute -top-32 -left-32 w-[450px] h-[450px] sm:w-[650px] sm:h-[650px] rounded-full bg-red-500/16 blur-[120px]"></div>
+        <!-- Cyber-Cyan Orb (Center Right) -->
+        <div class="ambient-orb-2 absolute top-[32%] -right-36 w-[400px] h-[400px] sm:w-[600px] sm:h-[600px] rounded-full bg-cyan-500/14 blur-[130px]"></div>
+        <!-- Platinum/Indigo Refraction Glow (Bottom Left) -->
+        <div class="ambient-orb-3 absolute bottom-[-5%] left-[20%] w-[480px] h-[480px] sm:w-[680px] sm:h-[680px] rounded-full bg-indigo-500/12 blur-[140px]"></div>
+    </div>
+
+    <!-- =========================================================
+         TOP FLOATING VISIONOS NAVIGATION (Desktop)
+    ========================================================= -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-4 sm:pt-5 pointer-events-none">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+
+            <!-- Brand Pill -->
+            <button onclick="navigate('home')" class="header-brand pointer-events-auto glass-pill-bar px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full flex items-center gap-2.5 group focus:outline-none">
+                <span class="header-brand-badge w-8 h-8 rounded-full bg-red-300 flex items-center justify-center text-obsidian font-display font-extrabold text-xs tracking-tighter shadow-[0_0_16px_rgba(248, 113, 113,0.4)] group-hover:scale-105 transition-transform">
+                    RM
+                </span>
+                <span class="text-left pr-1">
+                    <span class="header-brand-name font-display font-bold text-sm sm:text-base tracking-tight text-white block leading-none">
+                        RINOR<span class="header-brand-accent text-red-300">MOTION</span>
+                    </span>
+                    <span class="header-brand-subtitle text-[10px] text-slate-300 tracking-wider uppercase hidden sm:block mt-0.5">Athletik · Reha · MedX</span>
+                </span>
+            </button>
+
+            <!-- Center Nav Pill -->
+            <nav id="desktop-nav" class="hidden lg:flex pointer-events-auto glass-pill-bar p-1.5 rounded-full items-center gap-1" aria-label="Hauptnavigation">
+                <a href="/" data-route="home" class="nav-pill px-4 py-2 rounded-full text-xs font-medium transition-all duration-300">Start</a>
+                <a href="/vereine" data-route="vereine" class="nav-pill px-4 py-2 rounded-full text-xs font-medium transition-all duration-300">Vereine</a>
+                <a href="/firmen" data-route="firmen" class="nav-pill px-4 py-2 rounded-full text-xs font-medium transition-all duration-300">Firmen &amp; MedX</a>
+                <a href="/personal-training" data-route="personal-training" class="nav-pill px-4 py-2 rounded-full text-xs font-medium transition-all duration-300">1:1 Coaching</a>
+                <a href="/trainer-werden" data-route="trainer-werden" class="nav-pill px-4 py-2 rounded-full text-xs font-medium transition-all duration-300 flex items-center gap-1.5">
+                    <span>Trainer werden</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse" aria-hidden="true"></span>
+                </a>
+            </nav>
+
+            <!-- Right CTA Pill -->
+            <div class="pointer-events-auto flex items-center gap-2">
+                <a href="https://wa.me/491788066349" target="_blank" rel="noopener" aria-label="WhatsApp" class="hidden sm:flex glass-pill-bar w-10 h-10 rounded-full items-center justify-center text-red-400 hover:text-white hover:bg-white/10 transition-all">
+                    <i data-lucide="whatsapp" class="w-4 h-4"></i>
+                </a>
+                <button onclick="navigate('kontakt')" data-route="kontakt" class="glass-btn-primary px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-full font-display font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                    <span>Anfrage</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         MOBILE THUMB-FRIENDLY FLOATING GLASS DOCK (Bottom)
+    ========================================================= -->
+    <nav class="lg:hidden fixed bottom-3 left-3 right-3 z-50 pointer-events-none" aria-label="Mobile Navigation">
+        <div class="pointer-events-auto glass-pill-bar rounded-[26px] p-1.5 max-w-md mx-auto grid grid-cols-5 gap-1" role="tablist">
+            <a href="/" data-route="home" class="mobile-dock-btn flex flex-col items-center justify-center py-2 px-1 rounded-[20px] transition-all" role="tab" aria-selected="false">
+                <i data-lucide="compass" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+                <span class="text-[10px] font-medium tracking-tight">Start</span>
+            </a>
+            <a href="/vereine" data-route="vereine" class="mobile-dock-btn flex flex-col items-center justify-center py-2 px-1 rounded-[20px] transition-all" role="tab" aria-selected="false">
+                <i data-lucide="trophy" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+                <span class="text-[10px] font-medium tracking-tight">Vereine</span>
+            </a>
+            <a href="/firmen" data-route="firmen" class="mobile-dock-btn flex flex-col items-center justify-center py-2 px-1 rounded-[20px] transition-all" role="tab" aria-selected="false">
+                <i data-lucide="building-2" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+                <span class="text-[10px] font-medium tracking-tight">Firmen</span>
+            </a>
+            <a href="/personal-training" data-route="personal-training" class="mobile-dock-btn flex flex-col items-center justify-center py-2 px-1 rounded-[20px] transition-all" role="tab" aria-selected="false">
+                <i data-lucide="activity" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+                <span class="text-[10px] font-medium tracking-tight">1:1 PT</span>
+            </a>
+            <a href="/trainer-werden" data-route="trainer-werden" class="mobile-dock-btn flex flex-col items-center justify-center py-2 px-1 rounded-[20px] transition-all" role="tab" aria-selected="false">
+                <i data-lucide="graduation-cap" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+                <span class="text-[10px] font-medium tracking-tight">Karriere</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- =========================================================
+         MAIN SPATIAL VIEWPORT (SPA ROUTER)
+    ========================================================= -->
+    <main id="app-viewport" class="relative z-10 flex-grow min-h-screen pt-24 sm:pt-28 pb-24 lg:pb-16">
+        <!-- Views rendered dynamically -->
+    </main>
+
+    <!-- =========================================================
+         TRANSLUCENT GLASS FOOTER
+    ========================================================= -->
+    <footer class="relative z-10 px-4 sm:px-6 pb-24 lg:pb-10">
+        <div class="max-w-6xl mx-auto liquid-glass rounded-[32px] p-8 sm:p-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
+                <!-- Brand Info -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-red-400 to-cyan-400 flex items-center justify-center text-obsidian font-display font-extrabold text-xs">
+                            RM
+                        </div>
+                        <span class="font-display font-bold text-lg tracking-tight text-white">
+                            RINOR<span class="text-red-400">MOTION</span>
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+                        Sportwissenschaftliche Leistungsdiagnostik, Athletiktraining, Sportphysiotherapie &amp; MedX-Gesundheitsmanagement im Siegerland, Westerwald bis Marburg.
+                    </p>
+                    <div class="flex items-center gap-2.5 pt-1">
+                        <a href="https://www.instagram.com/rinormotion" target="_blank" rel="noopener" aria-label="Instagram" class="glass-btn-secondary w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-red-400">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://wa.me/491788066349" target="_blank" rel="noopener" aria-label="WhatsApp" class="glass-btn-secondary w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-red-400">
+                            <i data-lucide="whatsapp" class="w-4 h-4"></i>
+                        </a>
+                        <a href="mailto:kontakt@rinormotion.de" aria-label="E-Mail" class="glass-btn-secondary w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-red-400">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h3 class="font-display font-semibold text-xs uppercase tracking-widest text-slate-400">Bereiche</h3>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li><button onclick="navigate('home')" class="hover:text-red-400 transition-colors">Startseite</button></li>
+                        <li><button onclick="navigate('vereine')" class="hover:text-red-400 transition-colors">Vereine &amp; Teams</button></li>
+                        <li><button onclick="navigate('firmen')" class="hover:text-red-400 transition-colors">Firmen &amp; MedX</button></li>
+                        <li><button onclick="navigate('personal-training')" class="hover:text-red-400 transition-colors">1:1 Personal Training</button></li>
+                        <li><button onclick="navigate('trainer-werden')" class="hover:text-red-400 transition-colors">Trainer werden</button></li>
+                    </ul>
+                </div>
+
+                <!-- Region & Contact -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h3 class="font-display font-semibold text-xs uppercase tracking-widest text-slate-400">Standort &amp; Kontakt</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-red-400 shrink-0"></i>
+                            <span>Kreuztal · Siegen · Betzdorf · Marburg</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-red-400 shrink-0"></i>
+                            <a href="tel:+491788066349" class="hover:text-red-400 transition-colors">0178&nbsp;8066349</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-red-400 shrink-0"></i>
+                            <a href="mailto:kontakt@rinormotion.de" class="hover:text-red-400 transition-colors">kontakt@rinormotion.de</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© <span id="year"></span> Rinormotion · Inhaber: Rinor Maxhuni</p>
+                <div class="flex items-center gap-6">
+                    <button onclick="openLegal('impressum')" class="hover:text-slate-300 transition-colors">Impressum</button>
+                    <button onclick="openLegal('datenschutz')" class="hover:text-slate-300 transition-colors">Datenschutz</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         GLASS LEGAL MODAL
+    ========================================================= -->
+    <div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+        <div class="liquid-glass rounded-[28px] max-w-xl w-full max-h-[82vh] flex flex-col overflow-hidden">
+            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between">
+                <h3 id="legal-title" class="font-display font-bold text-lg text-white">Impressum</h3>
+                <button type="button" aria-label="Schließen" onclick="closeLegal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="legal-content" class="p-6 overflow-y-auto text-sm text-slate-300 space-y-3 leading-relaxed"></div>
+            <div class="px-6 py-4 border-t border-white/10 flex justify-end">
+                <button onclick="closeLegal()" class="glass-btn-secondary px-5 py-2 rounded-full text-xs font-semibold text-white">
+                    Schließen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         APPLICATION LOGIC & TEMPLATES
+    ========================================================= -->
+    <script src="./dist/inline-icons.js"></script>
+    <script>
+        document.getElementById('year').textContent = Math.max(new Date().getFullYear(), 2027);
+
+        // Global State
+        let activeRoute = 'home';
+        let selectedInquiryTopic = 'verein';
+        let selectedPackageNote = '';
+        let companyEmployeeCount = 45;
+
+        // Interactive Health/Fitness Assistant State
+        let assistantState = {
+            goal: 'athletik',
+            level: 'fortgeschritten',
+            pain: 'keine'
+        };
+
+        // =========================================================
+        // PAGE TEMPLATES
+        // =========================================================
         const views = {
             // 1. STARTSEITE (HOME) WITH LIVE HEALTH ASSISTANT
             home: () => `
@@ -10,13 +764,13 @@
                             <!-- Left: Typography & CTAs -->
                             <div class="lg:col-span-7 space-y-6">
                                 <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full liquid-glass text-xs font-medium text-slate-200">
-                                    <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_12px_#34D399] animate-pulse"></span>
+                                    <span class="w-2 h-2 rounded-full bg-red-400 shadow-[0_0_12px_#EF4444] animate-pulse"></span>
                                     <span class="tracking-wide">Athletik <span class="text-white/30 mx-1">•</span> Reha <span class="text-white/30 mx-1">•</span> MedX</span>
                                 </div>
 
                                 <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[62px] tracking-[-0.03em] leading-[1.06] text-white">
                                     Bewegung neu gedacht.
-                                    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-cyan-300 mt-1">
+                                    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-red-300 via-red-200 to-cyan-300 mt-1">
                                         Präzise. Evidenzbasiert.
                                     </span>
                                 </h1>
@@ -32,61 +786,40 @@
                                     </button>
                                     <button onclick="document.getElementById('live-assistant').scrollIntoView({behavior: 'smooth'})" class="glass-btn-secondary px-7 py-4 rounded-full font-display font-semibold text-sm sm:text-base text-white flex items-center justify-center gap-2">
                                         <span>Live-Assistent starten</span>
-                                        <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400"></i>
+                                        <i data-lucide="sparkles" class="w-4 h-4 text-red-400"></i>
                                     </button>
                                 </div>
                             </div>
 
-                            <!-- Right: Floating Glass HUD Card -->
+                            <!-- Right: Portrait of Rinor Maxhuni -->
                             <div class="lg:col-span-5">
-                                <div class="liquid-glass rounded-[32px] p-6 sm:p-8 relative overflow-hidden">
-                                    <div class="absolute -top-20 -right-20 w-48 h-48 rounded-full bg-emerald-400/15 blur-2xl pointer-events-none"></div>
-
-                                    <div class="flex items-center justify-between mb-6">
-                                        <div class="flex items-center gap-3">
-                                            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400/20 to-cyan-400/20 border border-white/20 flex items-center justify-center font-display font-bold text-emerald-300 text-sm">
-                                                RM
-                                            </div>
-                                            <div>
-                                                <div class="font-display font-bold text-white text-base">Rinor Maxhuni</div>
-                                                <div class="text-xs text-slate-400">Sportwissenschaft &amp; Reha-Spezialist</div>
-                                            </div>
-                                        </div>
-                                        <span class="px-2.5 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/25 text-[11px] font-semibold text-emerald-300">
+                                <figure class="liquid-glass rounded-[32px] p-2 relative overflow-hidden">
+                                    <div class="relative overflow-hidden rounded-[26px] bg-slate-900" style="aspect-ratio: 4 / 5;">
+                                        <img
+                                            src="./assets/rinor-portrait-640.webp"
+                                            alt="Rinor Maxhuni, Sportwissenschaftler und Reha-Spezialist"
+                                            width="640"
+                                            height="960"
+                                            fetchpriority="high"
+                                            decoding="async"
+                                            class="absolute inset-0 h-full w-full"
+                                            style="object-fit: cover; object-position: center 35%;"
+                                        >
+                                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/10 to-slate-950/10"></div>
+                                        <div class="absolute left-5 top-5 rounded-full border border-white/20 bg-slate-950/60 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
                                             NRW · RLP · HE
-                                        </span>
+                                        </div>
+                                        <figcaption class="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+                                            <p class="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-red-300">Persönlich betreut</p>
+                                            <p class="font-display text-2xl font-bold text-white sm:text-3xl">Rinor Maxhuni</p>
+                                            <p class="mt-1 text-sm text-slate-200">Sportwissenschaft &amp; Reha-Spezialist</p>
+                                            <div class="mt-4 flex flex-wrap gap-2 text-xs font-medium text-white">
+                                                <span class="rounded-full border border-white/20 bg-white/10 px-3 py-1.5">10+ Jahre Praxis</span>
+                                                <span class="rounded-full border border-red-300/30 bg-red-300/15 px-3 py-1.5 text-red-100">Evidenzbasiert</span>
+                                            </div>
+                                        </figcaption>
                                     </div>
-
-                                    <div class="grid grid-cols-3 gap-2.5 mb-6">
-                                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5 text-center">
-                                            <div class="font-display font-extrabold text-xl sm:text-2xl text-white">10+</div>
-                                            <div class="text-[11px] text-slate-400 mt-0.5 leading-tight">Jahre Praxis</div>
-                                        </div>
-                                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5 text-center">
-                                            <div class="font-display font-extrabold text-xl sm:text-2xl text-emerald-400">100%</div>
-                                            <div class="text-[11px] text-slate-400 mt-0.5 leading-tight">Evidenzbasiert</div>
-                                        </div>
-                                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5 text-center">
-                                            <div class="font-display font-extrabold text-xl sm:text-2xl text-cyan-300">§20</div>
-                                            <div class="text-[11px] text-slate-400 mt-0.5 leading-tight">Zertifiziert</div>
-                                        </div>
-                                    </div>
-
-                                    <div class="space-y-2.5 text-xs text-slate-300">
-                                        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.02] border border-white/10">
-                                            <span class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Athletik &amp; Leistungsdiagnostik</span>
-                                            <span class="text-slate-500">Vereine</span>
-                                        </div>
-                                        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.02] border border-white/10">
-                                            <span class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i> MedX Rücken &amp; BGM</span>
-                                            <span class="text-slate-500">Firmen</span>
-                                        </div>
-                                        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.02] border border-white/10">
-                                            <span class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Return-to-Play &amp; 1:1 Coaching</span>
-                                            <span class="text-slate-500">Privat</span>
-                                        </div>
-                                    </div>
-                                </div>
+                                </figure>
                             </div>
                         </div>
                     </section>
@@ -112,7 +845,7 @@
                                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">1. Dein Fokus</label>
                                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                                         <button onclick="setAssistantGoal('athletik')" data-goal="athletik" class="assistant-goal-btn p-3 rounded-2xl border text-xs font-semibold transition-all text-left">
-                                            <i data-lucide="trophy" class="w-4 h-4 mb-2 text-emerald-400"></i>
+                                            <i data-lucide="trophy" class="w-4 h-4 mb-2 text-red-400"></i>
                                             Vereins-Athletik
                                         </button>
                                         <button onclick="setAssistantGoal('firma')" data-goal="firma" class="assistant-goal-btn p-3 rounded-2xl border text-xs font-semibold transition-all text-left">
@@ -120,7 +853,7 @@
                                             Firmen &amp; MedX
                                         </button>
                                         <button onclick="setAssistantGoal('reha')" data-goal="reha" class="assistant-goal-btn p-3 rounded-2xl border text-xs font-semibold transition-all text-left">
-                                            <i data-lucide="activity" class="w-4 h-4 mb-2 text-teal-300"></i>
+                                            <i data-lucide="activity" class="w-4 h-4 mb-2 text-red-300"></i>
                                             1:1 Reha / PT
                                         </button>
                                         <button onclick="setAssistantGoal('trainer')" data-goal="trainer" class="assistant-goal-btn p-3 rounded-2xl border text-xs font-semibold transition-all text-left">
@@ -150,8 +883,8 @@
                             <!-- Output Box (5 Cols) -->
                             <div class="lg:col-span-5 rounded-[26px] bg-white/[0.03] border border-white/15 p-6 sm:p-7 space-y-4">
                                 <div class="flex items-center justify-between">
-                                    <span class="text-[11px] font-semibold uppercase tracking-widest text-emerald-400">Live-Empfehlung</span>
-                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                    <span class="text-[11px] font-semibold uppercase tracking-widest text-red-400">Live-Empfehlung</span>
+                                    <span class="w-2 h-2 rounded-full bg-red-400 animate-ping"></span>
                                 </div>
                                 <h3 id="assistant-result-title" class="font-display font-bold text-xl text-white">
                                     Vereins-Leistungsdiagnostik &amp; Athletik
@@ -177,12 +910,12 @@
                             </div>
                             <div class="flex flex-wrap items-center justify-center gap-3">
                                 <span class="px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-slate-200 flex items-center gap-2">
-                                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i> Prevento Präventionspartner
+                                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-red-400"></i> Prevento Präventionspartner
                                 </span>
                                 <span class="px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-slate-200 flex items-center gap-2">
                                     <i data-lucide="activity" class="w-3.5 h-3.5 text-cyan-400"></i> ZS Health Management (MedX)
                                 </span>
-                                <span class="px-3.5 py-1.5 rounded-full bg-emerald-400/10 border border-emerald-400/20 text-xs font-medium text-emerald-300 flex items-center gap-2">
+                                <span class="px-3.5 py-1.5 rounded-full bg-red-400/10 border border-red-400/20 text-xs font-medium text-red-300 flex items-center gap-2">
                                     <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Krankenkassen-gefördert (§ 20 SGB V)
                                 </span>
                             </div>
@@ -193,7 +926,7 @@
                     <section class="space-y-8">
                         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                             <div>
-                                <span class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Leistungsspektrum</span>
+                                <span class="text-xs font-semibold uppercase tracking-widest text-red-400">Leistungsspektrum</span>
                                 <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-white mt-1">Vier Spezialgebiete. Ein System.</h2>
                             </div>
                             <p class="text-sm text-slate-400 max-w-md">
@@ -203,33 +936,33 @@
 
                         <div class="grid md:grid-cols-2 gap-5">
                             <!-- Pillar 1: Vereine -->
-                            <div onclick="navigate('vereine')" class="liquid-glass liquid-glass-interactive rounded-[30px] p-7 sm:p-8 flex flex-col justify-between group">
+                            <a href="/vereine" data-route="vereine" class="liquid-glass liquid-glass-interactive rounded-[30px] p-7 sm:p-8 flex flex-col justify-between group">
                                 <div class="relative z-10">
                                     <div class="flex items-center justify-between mb-6">
-                                        <div class="w-12 h-12 rounded-2xl bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center">
+                                        <div class="w-12 h-12 rounded-2xl bg-red-400/15 border border-red-400/30 text-red-300 flex items-center justify-center">
                                             <i data-lucide="trophy" class="w-6 h-6"></i>
                                         </div>
                                         <span class="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium text-slate-300">
                                             Clubs &amp; Teams
                                         </span>
                                     </div>
-                                    <h3 class="font-display font-bold text-2xl text-white mb-2.5 group-hover:text-emerald-300 transition-colors">
+                                    <h3 class="font-display font-bold text-2xl text-white mb-2.5 group-hover:text-red-300 transition-colors">
                                         Vereine &amp; Mannschaftssport
                                     </h3>
                                     <p class="text-sm text-slate-400 leading-relaxed mb-6">
                                         Athletik- &amp; Schnelligkeitstraining, objektive Leistungsdiagnostik sowie strukturierte Verletzungsprävention (Return-to-Play) für Fußball, Handball, Basketball &amp; Leichtathletik.
                                     </p>
                                 </div>
-                                <div class="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-emerald-400">
+                                <div class="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-red-400">
                                     <span>Vereinskonzepte entdecken</span>
-                                    <span class="w-8 h-8 rounded-full bg-white/[0.05] flex items-center justify-center group-hover:bg-emerald-400 group-hover:text-obsidian transition-all">
+                                    <span class="w-8 h-8 rounded-full bg-white/[0.05] flex items-center justify-center group-hover:bg-red-400 group-hover:text-obsidian transition-all">
                                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                                     </span>
                                 </div>
-                            </div>
+                            </a>
 
                             <!-- Pillar 2: Firmen -->
-                            <div onclick="navigate('firmen')" class="liquid-glass liquid-glass-interactive rounded-[30px] p-7 sm:p-8 flex flex-col justify-between group">
+                            <a href="/firmen" data-route="firmen" class="liquid-glass liquid-glass-interactive rounded-[30px] p-7 sm:p-8 flex flex-col justify-between group">
                                 <div class="relative z-10">
                                     <div class="flex items-center justify-between mb-6">
                                         <div class="w-12 h-12 rounded-2xl bg-cyan-400/15 border border-cyan-400/30 text-cyan-300 flex items-center justify-center">
@@ -252,36 +985,36 @@
                                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                                     </span>
                                 </div>
-                            </div>
+                            </a>
 
                             <!-- Pillar 3: Personal Training -->
-                            <div onclick="navigate('personal-training')" class="liquid-glass liquid-glass-interactive rounded-[30px] p-7 sm:p-8 flex flex-col justify-between group">
+                            <a href="/personal-training" data-route="personal-training" class="liquid-glass liquid-glass-interactive rounded-[30px] p-7 sm:p-8 flex flex-col justify-between group">
                                 <div class="relative z-10">
                                     <div class="flex items-center justify-between mb-6">
-                                        <div class="w-12 h-12 rounded-2xl bg-teal-400/15 border border-teal-400/30 text-teal-300 flex items-center justify-center">
+                                        <div class="w-12 h-12 rounded-2xl bg-red-400/15 border border-red-400/30 text-red-300 flex items-center justify-center">
                                             <i data-lucide="activity" class="w-6 h-6"></i>
                                         </div>
-                                        <span class="px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/20 text-[11px] font-medium text-emerald-300">
+                                        <span class="px-3 py-1 rounded-full bg-red-400/10 border border-red-400/20 text-[11px] font-medium text-red-300">
                                             1:1 Coaching
                                         </span>
                                     </div>
-                                    <h3 class="font-display font-bold text-2xl text-white mb-2.5 group-hover:text-teal-300 transition-colors">
+                                    <h3 class="font-display font-bold text-2xl text-white mb-2.5 group-hover:text-red-300 transition-colors">
                                         Personal Training &amp; Reha
                                     </h3>
                                     <p class="text-sm text-slate-400 leading-relaxed mb-6">
                                         Individuelles High-End-Coaching für ambitionierte Athleten, Führungskräfte und Post-Reha-Klienten. Fokus auf Return-to-Sport, Maximalkraft, Schmerzfreiheit &amp; Mobility.
                                     </p>
                                 </div>
-                                <div class="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-teal-300">
+                                <div class="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-red-300">
                                     <span>1:1 Betreuung ansehen</span>
-                                    <span class="w-8 h-8 rounded-full bg-white/[0.05] flex items-center justify-center group-hover:bg-teal-300 group-hover:text-obsidian transition-all">
+                                    <span class="w-8 h-8 rounded-full bg-white/[0.05] flex items-center justify-center group-hover:bg-red-300 group-hover:text-obsidian transition-all">
                                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                                     </span>
                                 </div>
-                            </div>
+                            </a>
 
                             <!-- Pillar 4: Trainer werden -->
-                            <div onclick="navigate('trainer-werden')" class="liquid-glass liquid-glass-interactive rounded-[30px] p-7 sm:p-8 flex flex-col justify-between group">
+                            <a href="/trainer-werden" data-route="trainer-werden" class="liquid-glass liquid-glass-interactive rounded-[30px] p-7 sm:p-8 flex flex-col justify-between group">
                                 <div class="relative z-10">
                                     <div class="flex items-center justify-between mb-6">
                                         <div class="w-12 h-12 rounded-2xl bg-indigo-400/15 border border-indigo-400/30 text-indigo-300 flex items-center justify-center">
@@ -304,7 +1037,7 @@
                                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                                     </span>
                                 </div>
-                            </div>
+                            </a>
                         </div>
                     </section>
                 </div>
@@ -315,14 +1048,14 @@
                 <div class="spatial-view max-w-6xl mx-auto px-4 sm:px-6 space-y-16 sm:space-y-24">
                     <section class="pt-4 sm:pt-6">
                         <div class="liquid-glass rounded-[34px] p-7 sm:p-12 relative overflow-hidden">
-                            <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-emerald-400/15 blur-3xl pointer-events-none"></div>
+                            <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-red-400/15 blur-3xl pointer-events-none"></div>
                             <div class="max-w-3xl space-y-5 relative z-10">
-                                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/25 text-emerald-300 text-xs font-semibold">
+                                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-400/10 border border-red-400/25 text-red-300 text-xs font-semibold">
                                     <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
                                     <span>Für Fußball, Handball, Basketball &amp; Leichtathletik</span>
                                 </div>
                                 <h1 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white leading-[1.1]">
-                                    Athletik, Diagnostik &amp; Prävention für <span class="text-emerald-400">ambitionierte Vereine.</span>
+                                    Athletik, Diagnostik &amp; Prävention für <span class="text-red-400">ambitionierte Vereine.</span>
                                 </h1>
                                 <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
                                     Hebe eure Jugend- und Seniorenmannschaften auf ein sportwissenschaftlich fundiertes Niveau – inklusive Krankenkassen-geförderter Motoriktests über unseren Partner Prevento.
@@ -333,7 +1066,7 @@
 
                     <section class="grid md:grid-cols-3 gap-5">
                         <div class="liquid-glass rounded-[28px] p-7 space-y-4">
-                            <div class="w-11 h-11 rounded-2xl bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center">
+                            <div class="w-11 h-11 rounded-2xl bg-red-400/15 border border-red-400/30 text-red-300 flex items-center justify-center">
                                 <i data-lucide="zap" class="w-5 h-5"></i>
                             </div>
                             <h2 class="font-display font-bold text-xl text-white">Athletik- &amp; Schnelligkeitstraining</h2>
@@ -353,7 +1086,7 @@
                         </div>
 
                         <div class="liquid-glass rounded-[28px] p-7 space-y-4">
-                            <div class="w-11 h-11 rounded-2xl bg-teal-400/15 border border-teal-400/30 text-teal-300 flex items-center justify-center">
+                            <div class="w-11 h-11 rounded-2xl bg-red-400/15 border border-red-400/30 text-red-300 flex items-center justify-center">
                                 <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
                             </div>
                             <h2 class="font-display font-bold text-xl text-white">Leistungsdiagnostik &amp; Saisonvorbereitung</h2>
@@ -365,7 +1098,7 @@
 
                     <section class="space-y-8">
                         <div>
-                            <span class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Flexible Formate</span>
+                            <span class="text-xs font-semibold uppercase tracking-widest text-red-400">Flexible Formate</span>
                             <h2 class="font-display font-bold text-3xl text-white mt-1">Wähle euer Vereins-Paket</h2>
                             <p class="text-sm text-slate-400 mt-1">Klicke auf ein Paket, um es direkt in die Projektanfrage zu übernehmen.</p>
                         </div>
@@ -379,9 +1112,9 @@
                                         Intensiver Praxistag für Teams &amp; Vereinstrainer zu Schnelligkeit, Aufwärmroutinen und Verletzungsprophylaxe.
                                     </p>
                                     <ul class="space-y-2 text-xs text-slate-300 pt-2 border-t border-white/10">
-                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> 2–3 Stunden Praxis vor Ort</li>
-                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Handout &amp; Übungskatalog</li>
-                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Für Jugend- &amp; Seniorenteams</li>
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-red-400"></i> 2–3 Stunden Praxis vor Ort</li>
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-red-400"></i> Handout &amp; Übungskatalog</li>
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-red-400"></i> Für Jugend- &amp; Seniorenteams</li>
                                     </ul>
                                 </div>
                                 <button onclick="bookClubPackage('Einzel-Workshop')" class="mt-7 glass-btn-secondary w-full py-3.5 rounded-full text-xs font-bold text-white flex items-center justify-center gap-2">
@@ -390,19 +1123,19 @@
                                 </button>
                             </div>
 
-                            <div class="liquid-glass rounded-[30px] p-7 flex flex-col justify-between border-emerald-400/40 relative">
+                            <div class="liquid-glass rounded-[30px] p-7 flex flex-col justify-between border-red-400/40 relative">
                                 <div class="space-y-4">
                                     <div class="flex items-center justify-between">
-                                        <span class="inline-block px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-xs font-semibold text-emerald-300">Beliebt · § 20 Förderfähig</span>
+                                        <span class="inline-block px-3 py-1 rounded-full bg-red-400/15 border border-red-400/30 text-xs font-semibold text-red-300">Beliebt · § 20 Förderfähig</span>
                                     </div>
                                     <h3 class="font-display font-bold text-2xl text-white">Diagnostik-Tag</h3>
                                     <p class="text-sm text-slate-300 leading-relaxed">
                                         Professioneller Motorik- und Athletiktest auf eurem Sportplatz inkl. individueller Auswertung – über Prevento kostenfrei umsetzbar.
                                     </p>
                                     <ul class="space-y-2 text-xs text-slate-200 pt-2 border-t border-white/10">
-                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Lichtschranken-Sprint &amp; Koordination</li>
-                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Digitale Anmeldung &amp; Auswertung</li>
-                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Minimaler Aufwand für Jugendleiter</li>
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-red-400"></i> Lichtschranken-Sprint &amp; Koordination</li>
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-red-400"></i> Digitale Anmeldung &amp; Auswertung</li>
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-red-400"></i> Minimaler Aufwand für Jugendleiter</li>
                                     </ul>
                                 </div>
                                 <button onclick="bookClubPackage('Diagnostik-Tag (Motoriktest)')" class="mt-7 glass-btn-primary w-full py-3.5 rounded-full text-xs font-bold flex items-center justify-center gap-2">
@@ -468,10 +1201,10 @@
                         </div>
 
                         <div class="liquid-glass rounded-[28px] p-7 space-y-4">
-                            <div class="w-11 h-11 rounded-2xl bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center">
+                            <div class="w-11 h-11 rounded-2xl bg-red-400/15 border border-red-400/30 text-red-300 flex items-center justify-center">
                                 <i data-lucide="timer" class="w-5 h-5"></i>
                             </div>
-                            <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">§ 20 SGB V · Prevento</div>
+                            <div class="text-[11px] font-semibold uppercase tracking-wider text-red-400">§ 20 SGB V · Prevento</div>
                             <h2 class="font-display font-bold text-xl text-white">Active Breaks &amp; Firmenfitness</h2>
                             <p class="text-sm text-slate-400 leading-relaxed">
                                 Aktivierungseinheiten gegen sitzende Tätigkeit und mentale Ermüdung – zu 100 % über die gesetzlichen Krankenkassen finanzierbar.
@@ -479,10 +1212,10 @@
                         </div>
 
                         <div class="liquid-glass rounded-[28px] p-7 space-y-4">
-                            <div class="w-11 h-11 rounded-2xl bg-teal-400/15 border border-teal-400/30 text-teal-300 flex items-center justify-center">
+                            <div class="w-11 h-11 rounded-2xl bg-red-400/15 border border-red-400/30 text-red-300 flex items-center justify-center">
                                 <i data-lucide="heart-pulse" class="w-5 h-5"></i>
                             </div>
-                            <div class="text-[11px] font-semibold uppercase tracking-wider text-teal-300">Prävention &amp; Kultur</div>
+                            <div class="text-[11px] font-semibold uppercase tracking-wider text-red-300">Prävention &amp; Kultur</div>
                             <h2 class="font-display font-bold text-xl text-white">Ergonomie &amp; Stressresilienz</h2>
                             <p class="text-sm text-slate-400 leading-relaxed">
                                 Praxisnahe Arbeitsplatz-Analysen, Atem- &amp; Regenerationstechniken sowie Gesundheits-Checks zur langfristigen Reduktion von Fehlzeiten.
@@ -493,7 +1226,7 @@
                     <section class="liquid-glass rounded-[32px] p-7 sm:p-10">
                         <div class="grid lg:grid-cols-12 gap-8 items-center">
                             <div class="lg:col-span-7 space-y-5">
-                                <span class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Interaktiver BGM-Rechner</span>
+                                <span class="text-xs font-semibold uppercase tracking-widest text-red-400">Interaktiver BGM-Rechner</span>
                                 <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">Wie groß ist euer Team?</h2>
                                 <p class="text-sm text-slate-400">
                                     Wähle eure ungefähre Mitarbeiterzahl für eine direkte Empfehlung zur optimalen Kombination aus MedX-Rückentraining und Active Breaks.
@@ -502,9 +1235,9 @@
                                 <div class="space-y-3 pt-2">
                                     <div class="flex items-center justify-between text-sm">
                                         <span class="text-slate-300">Mitarbeitende am Standort:</span>
-                                        <span id="emp-count-display" class="font-display font-bold text-xl text-emerald-400">45 Personen</span>
+                                        <span id="emp-count-display" class="font-display font-bold text-xl text-red-400">45 Personen</span>
                                     </div>
-                                    <input type="range" min="10" max="250" step="5" value="45" oninput="updateEmployeeEstimator(this.value)" class="w-full accent-emerald-400 cursor-pointer h-2 bg-white/10 rounded-lg">
+                                    <input type="range" min="10" max="250" step="5" value="45" oninput="updateEmployeeEstimator(this.value)" class="w-full accent-red-400 cursor-pointer h-2 bg-white/10 rounded-lg">
                                     <div class="flex justify-between text-[11px] text-slate-500">
                                         <span>10 MA</span>
                                         <span>75 MA</span>
@@ -537,14 +1270,14 @@
                 <div class="spatial-view max-w-6xl mx-auto px-4 sm:px-6 space-y-16 sm:space-y-24">
                     <section class="pt-4 sm:pt-6">
                         <div class="liquid-glass rounded-[34px] p-7 sm:p-12 relative overflow-hidden">
-                            <div class="absolute -left-20 -bottom-20 w-72 h-72 rounded-full bg-teal-400/15 blur-3xl pointer-events-none"></div>
+                            <div class="absolute -left-20 -bottom-20 w-72 h-72 rounded-full bg-red-400/15 blur-3xl pointer-events-none"></div>
                             <div class="max-w-3xl space-y-5 relative z-10">
-                                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-teal-400/10 border border-teal-400/25 text-teal-300 text-xs font-semibold">
+                                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-400/10 border border-red-400/25 text-red-300 text-xs font-semibold">
                                     <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
                                     <span>Limitierte 1:1 Plätze · Siegerland &amp; Betzdorf</span>
                                 </div>
                                 <h1 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white leading-[1.1]">
-                                    1:1 Personal Training &amp; <span class="text-teal-300">Sportphysiotherapie.</span>
+                                    1:1 Personal Training &amp; <span class="text-red-300">Sportphysiotherapie.</span>
                                 </h1>
                                 <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
                                     Kompromisslose Einzelbetreuung für ambitionierte Athleten, Führungskräfte und Klienten nach Verletzungen. Jede Einheit basiert auf deiner individuellen Biomechanik und Zielsetzung.
@@ -562,7 +1295,7 @@
                     <section class="grid md:grid-cols-3 gap-5">
                         <div class="liquid-glass rounded-[28px] p-7 flex flex-col justify-between space-y-6">
                             <div class="space-y-3">
-                                <div class="w-11 h-11 rounded-2xl bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center">
+                                <div class="w-11 h-11 rounded-2xl bg-red-400/15 border border-red-400/30 text-red-300 flex items-center justify-center">
                                     <i data-lucide="refresh-cw" class="w-5 h-5"></i>
                                 </div>
                                 <h2 class="font-display font-bold text-xl text-white">Return-to-Sport nach Verletzung</h2>
@@ -570,7 +1303,7 @@
                                     Die entscheidende Brücke zwischen klassischer Physiotherapie und voller Wettkampfbelastung (z. B. nach Kreuzband- oder Muskelverletzungen).
                                 </p>
                             </div>
-                            <div class="text-xs text-emerald-400 font-medium pt-3 border-t border-white/10">
+                            <div class="text-xs text-red-400 font-medium pt-3 border-t border-white/10">
                                 Kraftsymmetrie · Sprung- &amp; Landekontrolle
                             </div>
                         </div>
@@ -592,7 +1325,7 @@
 
                         <div class="liquid-glass rounded-[28px] p-7 flex flex-col justify-between space-y-6">
                             <div class="space-y-3">
-                                <div class="w-11 h-11 rounded-2xl bg-teal-400/15 border border-teal-400/30 text-teal-300 flex items-center justify-center">
+                                <div class="w-11 h-11 rounded-2xl bg-red-400/15 border border-red-400/30 text-red-300 flex items-center justify-center">
                                     <i data-lucide="feather" class="w-5 h-5"></i>
                                 </div>
                                 <h2 class="font-display font-bold text-xl text-white">Schmerzfreiheit &amp; Mobility</h2>
@@ -600,7 +1333,7 @@
                                     Nachhaltige Auflösung von Rücken-, Schulter- und Hüftbeschwerden durch gezielte Gelenkzentrierung, Faszienarbeit und aktive Beweglichkeit.
                                 </p>
                             </div>
-                            <div class="text-xs text-teal-300 font-medium pt-3 border-t border-white/10">
+                            <div class="text-xs text-red-300 font-medium pt-3 border-t border-white/10">
                                 Haltung · Gelenkgesundheit · Longevity
                             </div>
                         </div>
@@ -608,7 +1341,7 @@
 
                     <section class="max-w-3xl mx-auto space-y-6">
                         <div class="text-center">
-                            <span class="text-xs font-semibold uppercase tracking-widest text-teal-300">Transparenz</span>
+                            <span class="text-xs font-semibold uppercase tracking-widest text-red-300">Transparenz</span>
                             <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">Häufige Fragen zum 1:1 Coaching</h2>
                         </div>
 
@@ -628,7 +1361,7 @@
                                 }
                             ].map((item, idx) => `
                                 <div class="liquid-glass rounded-2xl overflow-hidden">
-                                    <button type="button" onclick="toggleGlassFaq(${idx})" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-semibold text-sm sm:text-base text-white hover:text-emerald-300 transition-colors">
+                                    <button type="button" onclick="toggleGlassFaq(${idx})" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-semibold text-sm sm:text-base text-white hover:text-red-300 transition-colors">
                                         <span>${item.q}</span>
                                         <i data-lucide="chevron-down" id="faq-chevron-${idx}" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-300"></i>
                                     </button>
@@ -681,7 +1414,7 @@
                         </div>
 
                         <div class="liquid-glass rounded-[28px] p-7 space-y-4">
-                            <div class="w-11 h-11 rounded-2xl bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center">
+                            <div class="w-11 h-11 rounded-2xl bg-red-400/15 border border-red-400/30 text-red-300 flex items-center justify-center">
                                 <i data-lucide="layers" class="w-5 h-5"></i>
                             </div>
                             <h2 class="font-display font-bold text-xl text-white">Praxis bei Vereinen &amp; Firmen</h2>
@@ -708,15 +1441,15 @@
                                 <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">Das solltest du mitbringen</h2>
                                 <ul class="space-y-3 text-sm text-slate-300 pt-2">
                                     <li class="flex items-start gap-3">
-                                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                        <i data-lucide="check-circle-2" class="w-5 h-5 text-red-400 shrink-0 mt-0.5"></i>
                                         <span>Studium der Sportwissenschaft (laufend oder abgeschlossen), Physiotherapie oder vergleichbare Trainerlizenz</span>
                                     </li>
                                     <li class="flex items-start gap-3">
-                                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                        <i data-lucide="check-circle-2" class="w-5 h-5 text-red-400 shrink-0 mt-0.5"></i>
                                         <span>Sicheres, motivierendes Auftreten vor Gruppen und im 1:1 Setting</span>
                                     </li>
                                     <li class="flex items-start gap-3">
-                                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                        <i data-lucide="check-circle-2" class="w-5 h-5 text-red-400 shrink-0 mt-0.5"></i>
                                         <span>Mobilität im Raum Kreuztal, Siegen, Betzdorf bis Marburg</span>
                                     </li>
                                 </ul>
@@ -726,8 +1459,8 @@
                                     „Wir suchen keine Standard-Animateure, sondern Menschen mit echtem Verständnis für Anatomie, Trainingssteuerung und Empathie. Wenn du dich fachlich weiterentwickeln willst, bist du bei uns genau richtig.“
                                 </p>
                                 <div class="flex items-center justify-between pt-2 border-t border-white/10">
-                                    <span class="text-xs font-bold text-emerald-400">— Rinor Maxhuni</span>
-                                    <button onclick="openInquiry('trainer', 'Kurzbewerbung')" class="text-xs font-semibold text-white underline hover:text-emerald-300">
+                                    <span class="text-xs font-bold text-red-400">— Rinor Maxhuni</span>
+                                    <button onclick="openInquiry('trainer', 'Kurzbewerbung')" class="text-xs font-semibold text-white underline hover:text-red-300">
                                         Direkt Kontakt aufnehmen →
                                     </button>
                                 </div>
@@ -742,7 +1475,7 @@
                 <div class="spatial-view max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
                     <section class="pt-4 sm:pt-6">
                         <div class="max-w-2xl">
-                            <span class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Direkter Kontakt</span>
+                            <span class="text-xs font-semibold uppercase tracking-widest text-red-400">Direkter Kontakt</span>
                             <h1 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white mt-1">
                                 Projekt oder Training starten.
                             </h1>
@@ -755,17 +1488,17 @@
                     <section class="grid lg:grid-cols-12 gap-8 items-start">
 
                         <div class="lg:col-span-5 space-y-4">
-                            <a href="https://wa.me/491788066349" target="_blank" rel="noopener" class="liquid-glass liquid-glass-interactive block rounded-[28px] p-6 border-emerald-400/35">
+                            <a href="https://wa.me/491788066349" target="_blank" rel="noopener" class="liquid-glass liquid-glass-interactive block rounded-[28px] p-6 border-red-400/35">
                                 <div class="relative z-10 flex items-center justify-between">
                                     <div class="space-y-1">
-                                        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
-                                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Schnellantwort
+                                        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-red-400">
+                                            <span class="w-2 h-2 rounded-full bg-red-400 animate-pulse"></span> Schnellantwort
                                         </span>
                                         <h2 class="font-display font-bold text-xl text-white">WhatsApp Direktchat</h2>
                                         <p class="text-xs text-slate-400">0178&nbsp;8066349 · Sprach- oder Textnachricht</p>
                                     </div>
-                                    <div class="w-12 h-12 rounded-2xl bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center shrink-0">
-                                        <i data-lucide="message-circle" class="w-6 h-6"></i>
+                                    <div class="w-12 h-12 rounded-2xl bg-red-400/20 border border-red-400/40 text-red-300 flex items-center justify-center shrink-0">
+                                        <i data-lucide="whatsapp" class="w-6 h-6"></i>
                                     </div>
                                 </div>
                             </a>
@@ -774,7 +1507,7 @@
                                 <h2 class="font-display font-bold text-base text-white">Standort &amp; Erreichbarkeit</h2>
                                 <div class="space-y-4 text-sm">
                                     <div class="flex items-start gap-3.5">
-                                        <div class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 text-emerald-400 flex items-center justify-center shrink-0">
+                                        <div class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 text-red-400 flex items-center justify-center shrink-0">
                                             <i data-lucide="map-pin" class="w-4 h-4"></i>
                                         </div>
                                         <div>
@@ -789,17 +1522,17 @@
                                         </div>
                                         <div>
                                             <div class="text-xs text-slate-400">Telefon</div>
-                                            <a href="tel:+491788066349" class="font-medium text-white hover:text-emerald-400 transition-colors">0178&nbsp;8066349</a>
+                                            <a href="tel:+491788066349" class="font-medium text-white hover:text-red-400 transition-colors">0178&nbsp;8066349</a>
                                         </div>
                                     </div>
 
                                     <div class="flex items-start gap-3.5">
-                                        <div class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 text-teal-300 flex items-center justify-center shrink-0">
+                                        <div class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 text-red-300 flex items-center justify-center shrink-0">
                                             <i data-lucide="mail" class="w-4 h-4"></i>
                                         </div>
                                         <div>
                                             <div class="text-xs text-slate-400">E-Mail</div>
-                                            <a href="mailto:kontakt@rinormotion.de" class="font-medium text-white hover:text-emerald-400 transition-colors">kontakt@rinormotion.de</a>
+                                            <a href="mailto:kontakt@rinormotion.de" class="font-medium text-white hover:text-red-400 transition-colors">kontakt@rinormotion.de</a>
                                         </div>
                                     </div>
                                 </div>
@@ -857,332 +1590,301 @@
                                 </div>
 
                                 <button type="submit" class="glass-btn-primary w-full py-4 rounded-full font-display font-bold text-sm flex items-center justify-center gap-2 mt-2">
-                                    <span>Anfrage absenden</span>
+                                        <span>E-Mail-Entwurf erstellen</span>
                                     <i data-lucide="send" class="w-4 h-4"></i>
                                 </button>
                             </form>
 
-                            <div id="form-email-fallback" role="status" class="hidden mt-4 p-4 rounded-2xl border border-amber-300/30 bg-amber-300/10 text-sm text-slate-200">
-                                <p>Der Online-Versand ist noch nicht eingerichtet. Bitte sende deine Anfrage per E-Mail.</p>
-                                <a id="form-email-link" class="inline-flex mt-3 rounded-full bg-emerald-300 px-4 py-2 font-semibold text-slate-950" href="mailto:kontakt@rinormotion.de">E-Mail verfassen</a>
-                            </div>
-
-                            <div id="inquiry-confirmation" class="hidden p-6 rounded-3xl bg-emerald-400/10 border border-emerald-400/30 space-y-3 text-center">
-                                <div class="w-12 h-12 rounded-full bg-emerald-400/20 text-emerald-300 flex items-center justify-center mx-auto">
-                                    <i data-lucide="check" class="w-6 h-6"></i>
-                                </div>
-                                <h3 class="font-display font-bold text-xl text-white">Anfrage erfolgreich übermittelt</h3>
-                                <p class="text-sm text-slate-300 max-w-md mx-auto">
-                                    Vielen Dank! Rinor Maxhuni hat deine Daten erhalten und meldet sich zeitnah persönlich bei dir zurück.
-                                </p>
-                                <button onclick="resetInquiryForm()" class="glass-btn-secondary px-5 py-2.5 rounded-full text-xs font-semibold text-white mt-2">
-                                    Neue Anfrage starten
-                                </button>
+                                            <div id="form-email-fallback" role="status" class="hidden mt-4 p-4 rounded-2xl border border-amber-300/30 bg-amber-300/10 text-sm text-slate-200">
+                                                <p>Das Formular sendet nicht automatisch. Öffne den vorbereiteten E-Mail-Entwurf und sende ihn über dein E-Mail-Programm ab.</p>
+                                                <a id="form-email-link" class="inline-flex mt-3 rounded-full bg-red-300 px-4 py-2 font-semibold text-slate-950" href="mailto:kontakt@rinormotion.de">E-Mail öffnen und senden</a>
                             </div>
                             </div>
                     </section>
                 </div>
-            `
-        admin: () => 
+            `,
+
     };
-<!DOCTYPE html>
-<html lang="de" class="dark scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Rinormotion — Athletik, Reha &amp; Performance | Liquid Glass Edition</title>
 
-    <!-- Performance: Resource Hints -->
-    <link rel="preconnect" href="https://formspree.io" crossorigin>
-    <link rel="dns-prefetch" href="https://wa.me">
-    <link rel="dns-prefetch" href="https://www.instagram.com">
-    <link rel="dns-prefetch" href="https://www.linkedin.com">
-
-    <!-- Performance: Preload critical assets -->
-    <link rel="preload" href="./dist/styles.css" as="style">
-    <link rel="preload" href="./dist/inline-icons.js" as="script">
-
-    <!-- Performance: Critical CSS inlined, full CSS loaded async -->
-    <style>
-/* Critical CSS - Above-the-fold styles inlined for fastest FCP/LCP */
-*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}
-:root{--glass-bg:rgba(255,255,255,.028);--glass-bg-hover:rgba(255,255,255,.065);--glass-border-top:rgba(255,255,255,.22);--glass-border-left:rgba(255,255,255,.14);--glass-border-bottom:rgba(255,255,255,.04);--glass-border-right:rgba(255,255,255,.06)}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,:before,:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",sans-serif;background:#090A0F;color:#E2E8F0;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-.skip-link{position:absolute;top:-100%;left:50%;transform:translateX(-50%);background:var(--glass-bg);border:1px solid var(--glass-border-top);color:#fff;padding:.75rem 1.5rem;border-radius:9999px;font-weight:600;font-size:.875rem;z-index:9999;transition:top .2s ease}
-.skip-link:focus{top:1rem;outline:none;box-shadow:0 0 0 3px rgba(52,211,153,.5)}
-:focus:not(:focus-visible){outline:none}
-:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(52,211,153,.6)}
-.nav-pill:focus-visible,.mobile-dock-btn:focus-visible{box-shadow:0 0 0 3px rgba(52,211,153,.6),inset 0 1px 0 rgba(255,255,255,.3)}
-.nav-pill,.mobile-dock-btn{color:#e2e8f0}
-.header-brand{background:#020617}
-.header-brand-badge{color:#020617}
-.header-brand-name{color:#fff}
-.header-brand-accent{color:#6ee7b7}
-.header-brand-subtitle{color:#cbd5e1}
-.glass-pill-bar{background:linear-gradient(180deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.02) 100%);border-top:1px solid rgba(255,255,255,.18);border-left:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.04);border-right:1px solid rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(255,255,255,.03),0 8px 32px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.04);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
-.liquid-glass{background:linear-gradient(145deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.015) 100%);border-top:1px solid rgba(255,255,255,.22);border-left:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.04);border-right:1px solid rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.02),0 12px 40px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.03);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%)}
-.liquid-glass-interactive{position:relative;transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s ease}
-.liquid-glass-interactive:before{content:"";position:absolute;inset:0;background:radial-gradient(450px circle at var(--mouse-x,50%) var(--mouse-y,50%),rgba(52,211,153,.12),rgba(34,211,238,.06) 40%,transparent 75%);opacity:0;transition:opacity .35s ease;pointer-events:none;z-index:1}
-.liquid-glass-interactive:hover:before{opacity:1}
-.liquid-glass-interactive:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(255,255,255,.03),0 20px 50px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08),0 0 30px rgba(52,211,153,.15)}
-.spatial-view{animation:spatialEnter .42s cubic-bezier(.16,1,.3,1) forwards}
-@keyframes spatialEnter{0%{opacity:0;transform:translateY(14px) scale(.988);filter:blur(5px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-@keyframes slide-up{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
-@media (prefers-reduced-motion:reduce){.spatial-view{animation:none}.animate-pulse{animation:none}}
-.glass-btn-primary{background:linear-gradient(135deg,#34D399 0%,#10B981 50%,#059669 100%);border:1px solid rgba(255,255,255,.15);color:#090A0F;font-weight:700;transition:all .2s cubic-bezier(.16,1,.3,1);box-shadow:0 4px 16px rgba(16,185,129,.35),inset 0 1px 0 rgba(255,255,255,.25),0 0 0 1px rgba(255,255,255,.05)}
-.glass-btn-secondary{background:linear-gradient(145deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.015) 100%);border:1px solid rgba(255,255,255,.12);color:#fff;transition:all .2s cubic-bezier(.16,1,.3,1)}
-.glass-input{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);color:#E2E8F0;transition:all .2s ease}
-.glass-input:focus{outline:none;background:rgba(255,255,255,.06);border-color:rgba(52,211,153,.55);box-shadow:0 0 0 3px rgba(52,211,153,.15)}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-</style>
-    <link rel="stylesheet" href="./dist/styles.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="./dist/styles.css"></noscript>
-
-    <!-- Local Icons (deferred) -->
-    <script src="./dist/inline-icons.js" defer></script>
-
-    <!-- Performance: Service Worker Registration -->
-    <script>
-        admin: () => `
-            <div class="spatial-view max-w-4xl mx-auto px-4 sm:px-6 space-y-8 py-12" id="admin-dashboard">
-                <div id="admin-login" class="liquid-glass rounded-[32px] p-8 text-center">
-                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-emerald-400/20 to-cyan-400/20 border border-white/20 flex items-center justify-center">
-                        <i data-lucide="lock" class="w-8 h-8 text-emerald-400"></i>
+        // =========================================================
+        // DYNAMIC CONTEXT FIELDS FOR INQUIRY
+        // =========================================================
+        const contextFieldTemplates = {
+            verein: `
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="inquiry-organization" class="block text-xs font-medium text-slate-300 mb-1.5">Vereinsname *</label>
+                        <input id="inquiry-organization" name="organization" type="text" required placeholder="z. B. FC Kreuztal" class="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm">
                     </div>
-                    <h1 class="font-display font-bold text-2xl sm:text-3xl text-white mb-2">Admin Dashboard</h1>
-                    <p class="text-slate-400 mb-6">Passwortgeschützter Administrationsbereich</p>
-                    <form id="admin-login-form" class="space-y-4 max-w-md mx-auto">
-                        <div>
-                            <label for="admin-password" class="sr-only">Admin-Passwort</label>
-                            <input type="password" id="admin-password" name="password" required placeholder="Admin-Passwort eingeben" class="glass-input w-full px-4 py-3 rounded-xl text-base text-center" autocomplete="current-password">
-                        </div>
-                        <button type="submit" class="glass-btn-primary w-full py-3 rounded-full font-display font-bold text-sm flex items-center justify-center gap-2">
-                            <span>Anmelden</span>
-                            <i data-lucide="log-in" class="w-4 h-4"></i>
-                        </button>
-                    </form>
-                    <p id="admin-login-error" class="hidden text-red-400 text-sm mt-4" role="alert"></p>
+                    <div>
+                        <label for="inquiry-sport" class="block text-xs font-medium text-slate-300 mb-1.5">Sportart</label>
+                        <select id="inquiry-sport" name="sport" class="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                            <option>Fußball</option>
+                            <option>Handball</option>
+                            <option>Basketball</option>
+                            <option>Leichtathletik / Sonstiges</option>
+                        </select>
+                    </div>
                 </div>
-                <div id="admin-panel" class="hidden space-y-6">
-                    <!-- Admin Navigation -->
-                    <nav class="liquid-glass rounded-[24px] p-4" aria-label="Admin Navigation">
-                        <ul class="flex flex-wrap gap-2 justify-center" role="tablist">
-                            <li><button role="tab" aria-selected="true" data-admin-tab="overview" class="admin-tab-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-white/15 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]">Übersicht</button></li>
-                            <li><button role="tab" aria-selected="false" data-admin-tab="settings" class="admin-tab-btn px-4 py-2 rounded-full text-sm font-medium transition-all text-slate-400 hover:text-white">Einstellungen</button></li>
-                            <li><button role="tab" aria-selected="false" data-admin-tab="content" class="admin-tab-btn px-4 py-2 rounded-full text-sm font-medium transition-all text-slate-400 hover:text-white">Inhalte</button></li>
-                            <li><button role="tab" aria-selected="false" data-admin-tab="forms" class="admin-tab-btn px-4 py-2 rounded-full text-sm font-medium transition-all text-slate-400 hover:text-white">Formulare</button></li>
-                            <li><button role="tab" aria-selected="false" data-admin-tab="updates" class="admin-tab-btn px-4 py-2 rounded-full text-sm font-medium transition-all text-slate-400 hover:text-white">Updates</button></li>
-                            <li><button role="tab" aria-selected="false" data-admin-tab="security" class="admin-tab-btn px-4 py-2 rounded-full text-sm font-medium transition-all text-slate-400 hover:text-white">Sicherheit</button></li>
-                        </ul>
-                    </nav>
-
-                    <!-- Overview Tab -->
-                    <div id="admin-tab-overview" class="admin-tab-panel" role="tabpanel">
-                        <div class="liquid-glass rounded-[24px] p-6">
-                            <h2 class="font-display font-bold text-xl text-white mb-4">Dashboard Übersicht</h2>
-                            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                                <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 text-center">
-                                    <div class="font-display font-extrabold text-3xl text-emerald-400" id="stat-visits">—</div>
-                                    <div class="text-sm text-slate-400 mt-1">Besuche (30 Tage)</div>
-                                </div>
-                                <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 text-center">
-                                    <div class="font-display font-extrabold text-3xl text-cyan-400" id="stat-forms">—</div>
-                                    <div class="text-sm text-slate-400 mt-1">Formular-Einreichungen</div>
-                                </div>
-                                <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 text-center">
-                                    <div class="font-display font-extrabold text-3xl text-teal-400" id="stat-conversion">—</div>
-                                    <div class="text-sm text-slate-400 mt-1">Konversion</div>
-                                </div>
-                                <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 text-center">
-                                    <div class="font-display font-extrabold text-3xl text-indigo-400" id="stat-uptime">—</div>
-                                    <div class="text-sm text-slate-400 mt-1">Uptime</div>
-                                </div>
-                            </div>
-                            <div class="mt-6 rounded-xl bg-white/[0.02] border border-white/10 p-4">
-                                <h3 class="font-display font-bold text-lg text-white mb-3">Schnellzugriff</h3>
-                                <div class="flex flex-wrap gap-3">
-                                    <button onclick="navigate('home')" class="glass-btn-secondary px-4 py-2 rounded-full text-sm">Zur Startseite</button>
-                                    <button onclick="navigate('kontakt')" class="glass-btn-secondary px-4 py-2 rounded-full text-sm">Kontakt testen</button>
-                                    <button onclick="adminCheckUpdates()" class="glass-btn-secondary px-4 py-2 rounded-full text-sm">Updates prüfen</button>
-                                    <button onclick="adminExportConfig()" class="glass-btn-secondary px-4 py-2 rounded-full text-sm">Config exportieren</button>
-                                </div>
-                            </div>
-                        </div>
+            `,
+            firma: `
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="inquiry-organization" class="block text-xs font-medium text-slate-300 mb-1.5">Unternehmen *</label>
+                        <input id="inquiry-organization" name="organization" type="text" required placeholder="Firmenname" class="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm">
                     </div>
-
-                    <!-- Settings Tab -->
-                    <div id="admin-tab-settings" class="admin-tab-panel hidden" role="tabpanel">
-                        <div class="liquid-glass rounded-[24px] p-6 space-y-6">
-                            <h2 class="font-display font-bold text-xl text-white mb-2">Allgemeine Einstellungen</h2>
-                            <form id="admin-settings-form" class="space-y-6">
-                                <div>
-                                    <label for="setting-site-title" class="block text-sm font-medium text-slate-300 mb-1.5">Seitentitel</label>
-                                    <input type="text" id="setting-site-title" name="siteTitle" value="Rinormotion — Athletik, Reha & Performance" class="glass-input w-full px-4 py-3 rounded-xl">
-                                </div>
-                                <div>
-                                    <label for="setting-site-description" class="block text-sm font-medium text-slate-300 mb-1.5">Meta Description (Standard)</label>
-                                    <textarea id="setting-site-description" name="siteDescription" rows="3" class="glass-input w-full px-4 py-3 rounded-xl">Ganzheitliche Sportwissenschaft &amp; Sportphysiotherapie unter der Leitung von Rinor Maxhuni.</textarea>
-                                </div>
-                                <div>
-                                    <label for="setting-contact-email" class="block text-sm font-medium text-slate-300 mb-1.5">Kontakt E-Mail</label>
-                                    <input type="email" id="setting-contact-email" name="contactEmail" value="kontakt@rinormotion.de" class="glass-input w-full px-4 py-3 rounded-xl">
-                                </div>
-                                <div>
-                                    <label for="setting-contact-phone" class="block text-sm font-medium text-slate-300 mb-1.5">Telefon / WhatsApp</label>
-                                    <input type="tel" id="setting-contact-phone" name="contactPhone" value="0178 8066349" class="glass-input w-full px-4 py-3 rounded-xl">
-                                </div>
-                                <div>
-                                    <label for="setting-form-endpoint" class="block text-sm font-medium text-slate-300 mb-1.5">Formular-Endpunkt (Formspree/Netlify)</label>
-                                <input type="url" id="setting-form-endpoint" name="formEndpoint" placeholder="https://formspree.io/f/xxx" class="glass-input w-full px-4 py-3 rounded-xl">
-                                    <p class="text-xs text-slate-500 mt-1">Leer lassen für E-Mail-Fallback</p>
-                                </div>
-                                <div class="flex items-center gap-3">
-                                    <input type="checkbox" id="setting-maintenance" name="maintenanceMode" class="w-4 h-4 accent-emerald-400 rounded">
-                                    <label for="setting-maintenance" class="text-sm text-slate-300">Wartungsmodus aktivieren</label>
-                                </div>
-                                <button type="submit" class="glass-btn-primary px-6 py-3 rounded-full font-display font-bold">Einstellungen speichern</button>
-                            </form>
-                        </div>
+                    <div>
+                        <label for="inquiry-employee-count" class="block text-xs font-medium text-slate-300 mb-1.5">Mitarbeiteranzahl</label>
+                        <select id="inquiry-employee-count" name="employeeCount" class="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                            <option>10 – 30 Mitarbeitende</option>
+                            <option>30 – 100 Mitarbeitende</option>
+                            <option>100 – 250 Mitarbeitende</option>
+                            <option>Über 250 Mitarbeitende</option>
+                        </select>
                     </div>
-
-                    <!-- Content Tab -->
-                    <div id="admin-tab-content" class="admin-tab-panel hidden" role="tabpanel">
-                        <div class="liquid-glass rounded-[24px] p-6 space-y-6">
-                            <h2 class="font-display font-bold text-xl text-white mb-2">Inhaltsverwaltung</h2>
-                            <div class="space-y-4">
-                                <div class="rounded-xl bg-white/[0.02] border border-white/10 p-4 flex items-center justify-between">
-                                    <div>
-                                        <h3 class="font-display font-bold text-white">Hero-Bereich (Startseite)</h3>
-                                        <p class="text-sm text-slate-400">Hauptüberschrift, Untertitel, CTA-Buttons</p>
-                                    </div>
-                                    <button class="glass-btn-secondary px-4 py-2 rounded-full text-sm">Bearbeiten</button>
-                                </div>
-                                <div class="rounded-xl bg-white/[0.02] border border-white/10 p-4 flex items-center justify-between">
-                                    <div>
-                                        <h3 class="font-display font-bold text-white">Leistungen (Vereine, Firmen, PT, Trainer)</h3>
-                                        <p class="text-sm text-slate-400">Karten, Beschreibungen, Features, Preise</p>
-                                    </div>
-                                    <button class="glass-btn-secondary px-4 py-2 rounded-full text-sm">Bearbeiten</button>
-                                </div>
-                                <div class="rounded-xl bg-white/[0.02] border border-white/10 p-4 flex items-center justify-between">
-                                    <div>
-                                        <h3 class="font-display font-bold text-white">Live-Assistent Fragen &amp; Logik</h3>
-                                        <p class="text-sm text-slate-400">Fragen, Antwortoptionen, Routing-Regeln</p>
-                                    </div>
-                                    <button class="glass-btn-secondary px-4 py-2 rounded-full text-sm">Bearbeiten</button>
-                                </div>
-                                <div class="rounded-xl bg-white/[0.02] border border-white/10 p-4 flex items-center justify-between">
-                                    <div>
-                                        <h3 class="font-display font-bold text-white">Footer &amp; Rechtliches</h3>
-                                        <p class="text-sm text-slate-400">Impressum, Datenschutz, Social Links, Copyright</p>
-                                    </div>
-                                    <button class="glass-btn-secondary px-4 py-2 rounded-full text-sm">Bearbeiten</button>
-                                </div>
-                            </div>
-                        </div>
+                </div>
+            `,
+            pt: `
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="inquiry-training-goal" class="block text-xs font-medium text-slate-300 mb-1.5">Primäres Trainingsziel</label>
+                        <select id="inquiry-training-goal" name="trainingGoal" class="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                            <option>Return-to-Sport nach Verletzung</option>
+                            <option>Maximalkraft &amp; Athletik</option>
+                            <option>Schmerzfreiheit &amp; Mobility</option>
+                            <option>Gesundheits- &amp; Ausgleichstraining</option>
+                        </select>
                     </div>
-
-                    <!-- Forms Tab -->
-                    <div id="admin-tab-forms" class="admin-tab-panel hidden" role="tabpanel">
-                        <div class="liquid-glass rounded-[24px] p-6 space-y-6">
-                            <h2 class="font-display font-bold text-xl text-white mb-2">Formular-Einreichungen</h2>
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-sm">
-                                    <thead>
-                                        <tr class="text-left text-slate-400 border-b border-white/10">
-                                            <th class="pb-3 font-medium">Datum</th>
-                                            <th class="pb-3 font-medium">Thema</th>
-                                            <th class="pb-3 font-medium">Name</th>
-                                            <th class="pb-3 font-medium">E-Mail</th>
-                                            <th class="pb-3 font-medium">Status</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="admin-forms-table">
-                                        <tr><td colspan="5" class="py-8 text-center text-slate-500">Keine Einreichungen gefunden. Formulardaten werden serverseitig gespeichert (Formspree, Netlify, etc.).</td></tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                            <div class="flex gap-3">
-                                <button onclick="adminExportForms()" class="glass-btn-secondary px-4 py-2 rounded-full text-sm">Als CSV exportieren</button>
-                                <button onclick="adminClearForms()" class="glass-btn-secondary px-4 py-2 rounded-full text-sm text-red-400 border-red-400/50 hover:bg-red-400/10">Alle löschen</button>
-                            </div>
-                        </div>
+                    <div>
+                        <label for="inquiry-frequency" class="block text-xs font-medium text-slate-300 mb-1.5">Wunschfrequenz</label>
+                        <select id="inquiry-frequency" name="frequency" class="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                            <option>1x pro Woche</option>
+                            <option>2x pro Woche</option>
+                            <option>Erstgespräch &amp; Diagnostik</option>
+                        </select>
                     </div>
-
-                    <!-- Updates Tab -->
-                    <div id="admin-tab-updates" class="admin-tab-panel hidden" role="tabpanel">
-                        <div class="liquid-glass rounded-[24px] p-6 space-y-6">
-                            <h2 class="font-display font-bold text-xl text-white mb-2">Updates &amp; Deployment</h2>
-                            <div class="rounded-xl bg-white/[0.02] border border-white/10 p-4 space-y-3">
-                                <div class="flex items-center justify-between">
-                                    <div>
-                                        <h3 class="font-display font-bold text-white">Aktuelle Version</h3>
-                                        <p class="text-sm text-slate-400" id="admin-current-version">Lade...</p>
-                                    </div>
-                                    <span class="px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-300 text-xs font-medium" id="admin-version-status">Aktuell</span>
-                                </div>
-                                <div class="flex items-center justify-between">
-                                    <div>
-                                        <h3 class="font-display font-bold text-white">GitHub Repository</h3>
-                                    <p class="text-sm text-slate-400">TeamGreis-Group/rmotion (main)</p>
-                                    </div>
-                                    <a href="https://github.com/TeamGreis-Group/rmotion/commits/main" target="_blank" rel="noopener" class="glass-btn-secondary px-4 py-2 rounded-full text-sm">Commits ansehen</a>
-                                </div>
-                            </div>
-                            <div class="flex gap-3">
-                                <button onclick="adminCheckUpdates()" class="glass-btn-primary px-6 py-3 rounded-full font-display font-bold">Jetzt prüfen</button>
-                                <button onclick="adminForceUpdate()" class="glass-btn-secondary px-6 py-3 rounded-full font-display font-bold">Force Reload</button>
-                            </div>
-                            <div class="rounded-xl bg-white/[0.02] border border-white/10 p-4">
-                                <h3 class="font-display font-bold text-white mb-3">Changelog (letzte 5)</h3>
-                                <div id="admin-changelog" class="space-y-2 text-sm text-slate-300">Lade...</div>
-                            </div>
-                        </div>
+                </div>
+            `,
+            trainer: `
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="inquiry-qualification" class="block text-xs font-medium text-slate-300 mb-1.5">Qualifikation / Studium *</label>
+                        <input id="inquiry-qualification" name="qualification" type="text" required placeholder="z. B. B.A. Sportwissenschaft / Physio" class="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm">
                     </div>
-
-                    <!-- Security Tab -->
-                    <div id="admin-tab-security" class="admin-tab-panel hidden" role="tabpanel">
-                        <div class="liquid-glass rounded-[24px] p-6 space-y-6">
-                            <h2 class="font-display font-bold text-xl text-white mb-2">Sicherheit &amp; Zugriff</h2>
-                            <div class="rounded-xl bg-white/[0.02] border border-white/10 p-4 space-y-4">
-                                <div>
-                                    <h3 class="font-display font-bold text-white mb-2">Admin-Passwort ändern</h3>
-                                    <form id="admin-password-form" class="space-y-3 max-w-md">
-                                        <div>
-                                            <label for="admin-current-password" class="block text-sm font-medium text-slate-300 mb-1.5">Aktuelles Passwort</label>
-                                            <input type="password" id="admin-current-password" name="currentPassword" required class="glass-input w-full px-4 py-3 rounded-xl">
-                                        </div>
-                                        <div>
-                                            <label for="admin-new-password" class="block text-sm font-medium text-slate-300 mb-1.5">Neues Passwort</label>
-                                            <input type="password" id="admin-new-password" name="newPassword" required minlength="12" class="glass-input w-full px-4 py-3 rounded-xl">
-                                        </div>
-                                        <div>
-                                            <label for="admin-confirm-password" class="block text-sm font-medium text-slate-300 mb-1.5">Neues Passwort bestätigen</label>
-                                            <input type="password" id="admin-confirm-password" name="confirmPassword" required class="glass-input w-full px-4 py-3 rounded-xl">
-                                        </div>
-                                        <button type="submit" class="glass-btn-primary px-6 py-3 rounded-full font-display font-bold">Passwort ändern</button>
-                                    </form>
-                                </div>
-                                <div class="pt-4 border-t border-white/10">
-                                    <h3 class="font-display font-bold text-white mb-2">Zwei-Faktor-Authentifizierung (2FA)</h3>
-                                    <p class="text-sm text-slate-400 mb-3">Für erhöhte Sicherheit können Sie 2FA aktivieren. Dies erfordert einen TOTP-Code (z.B. Google Authenticator, Bitwarden) bei der Anmeldung.</p>
-                                    <div class="flex items-center gap-3">
-                                        <input type="checkbox" id="setting-2fa" name="enable2fa" class="w-4 h-4 accent-emerald-400 rounded" disabled>
-                                        <label for="setting-2fa" class="text-sm text-slate-300">2FA aktivieren (erfordert Server-Backend)</label>
-                                    </div>
-                                </div>
-                                <div class="pt-4 border-t border-white/10">
-                                    <h3 class="font-display font-bold text-white mb-2">Sitzungs-Verwaltung</h3>
-                                    <div class="flex gap-3">
-                                        <button onclick="adminLogout()" class="glass-btn-secondary px-4 py-2 rounded-full text-sm">Abmelden</button>
-                                        <button onclick="adminRevokeAllSessions()" class="glass-btn-secondary px-4 py-2 rounded-full text-sm text-red-400 border-red-400/50 hover:bg-red-400/10">Alle Sitzungen widerrufen</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                    <div>
+                        <label for="inquiry-engagement" class="block text-xs font-medium text-slate-300 mb-1.5">Einsatzmodell</label>
+                        <select id="inquiry-engagement" name="engagement" class="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                            <option>Honorarbasis (Freiberuflich)</option>
+                            <option>Minijob</option>
+                            <option>Praktikum / Werkstudent</option>
+                        </select>
                     </div>
                 </div>
             `
-        },
+        };
+
+        // =========================================================
+        // INTERACTIVE LIVE ASSISTANT LOGIC
+        // =========================================================
+        function setAssistantGoal(goal) {
+            assistantState.goal = goal;
+            updateAssistantUI();
+        }
+
+        function setAssistantLevel(level) {
+            assistantState.level = level;
+            updateAssistantUI();
+        }
+
+        function updateAssistantUI() {
+            // Highlight Goal Buttons
+            document.querySelectorAll('.assistant-goal-btn').forEach(btn => {
+                if (btn.dataset.goal === assistantState.goal) {
+                    btn.classList.add('bg-red-400/20', 'border-red-400/50', 'text-white');
+                    btn.classList.remove('border-white/10', 'text-slate-400');
+                } else {
+                    btn.classList.remove('bg-red-400/20', 'border-red-400/50', 'text-white');
+                    btn.classList.add('border-white/10', 'text-slate-400');
+                }
+            });
+
+            // Highlight Level Buttons
+            document.querySelectorAll('.assistant-level-btn').forEach(btn => {
+                if (btn.dataset.level === assistantState.level) {
+                    btn.classList.add('bg-cyan-400/20', 'border-cyan-400/50', 'text-white');
+                    btn.classList.remove('border-white/10', 'text-slate-400');
+                } else {
+                    btn.classList.remove('bg-cyan-400/20', 'border-cyan-400/50', 'text-white');
+                    btn.classList.add('border-white/10', 'text-slate-400');
+                }
+            });
+
+            const titleElem = document.getElementById('assistant-result-title');
+            const descElem = document.getElementById('assistant-result-desc');
+            const actionElem = document.getElementById('assistant-result-action');
+
+            if (!titleElem) return;
+
+            if (assistantState.goal === 'athletik') {
+                titleElem.textContent = 'Vereins-Leistungsdiagnostik & Athletik';
+                descElem.textContent = `Maßgeschneidert für ${assistantState.level}e Teams. Inklusive Lichtschranken-Sprint, Agility-Tests und Präventions-Workshops.`;
+                actionElem.innerHTML = `<button onclick="navigate('vereine')" class="glass-btn-primary w-full py-3 rounded-full text-xs font-bold flex items-center justify-center gap-2"><span>Zum Vereins-Konzept</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>`;
+            } else if (assistantState.goal === 'firma') {
+                titleElem.textContent = 'Corporate BGM & MedX-Rückenkonzept';
+                descElem.textContent = `Ergonomielösungen und § 20 SGB V Kurse für ${assistantState.level}e Unternehmen im Siegerland & Westerwald.`;
+                actionElem.innerHTML = `<button onclick="navigate('firmen')" class="glass-btn-primary w-full py-3 rounded-full text-xs font-bold flex items-center justify-center gap-2"><span>Firmenlösungen ansehen</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>`;
+            } else if (assistantState.goal === 'reha') {
+                titleElem.textContent = '1:1 Return-to-Sport & Mobility';
+                descElem.textContent = `Hochfrequentes Einzelcoaching für ${assistantState.level}e Klienten zur Schmerzfreiheit und vollen Leistungsfähigkeit.`;
+                actionElem.innerHTML = `<button onclick="navigate('personal-training')" class="glass-btn-primary w-full py-3 rounded-full text-xs font-bold flex items-center justify-center gap-2"><span>1:1 Coaching ansehen</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>`;
+            } else if (assistantState.goal === 'trainer') {
+                titleElem.textContent = 'Trainer-Netzwerk & Academy';
+                descElem.textContent = `Mentoring direkt durch Rinor Maxhuni mit Praxiseinsätzen und fairer Honorar-Vergütung für ${assistantState.level}e Coaches.`;
+                actionElem.innerHTML = `<button onclick="navigate('trainer-werden')" class="glass-btn-primary w-full py-3 rounded-full text-xs font-bold flex items-center justify-center gap-2"><span>Karriere entdecken</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>`;
+            }
+            renderIcons(actionElem);
+        }
+
+        // =========================================================
+        // HELPER FUNCTIONS (called from inline onclick handlers)
+        // =========================================================
+        function openInquiry(topic, prefillNote = '') {
+            selectedInquiryTopic = topic;
+            selectedPackageNote = prefillNote;
+            navigate('kontakt');
+        }
+
+        function bookClubPackage(pkgName) {
+            openInquiry('verein', `Interesse am Vereins-Paket: ${pkgName}. Bitte um Terminvorschläge.`);
+        }
+
+        function updateEmployeeEstimator(val) {
+            companyEmployeeCount = parseInt(val, 10);
+            const display = document.getElementById('emp-count-display');
+            const title = document.getElementById('emp-recommendation-title');
+            const desc = document.getElementById('emp-recommendation-desc');
+
+            if (display) display.textContent = `${companyEmployeeCount} Personen`;
+
+            if (companyEmployeeCount <= 30) {
+                title.textContent = 'Fokus-Setup: Active Breaks & Ergonomie-Check';
+                desc.textContent = 'Kompakte, hochwirksame 30-Minuten-Einheiten direkt im Betrieb – zu 100 % über Krankenkassen (§ 20 SGB V) förderfähig.';
+            } else if (companyEmployeeCount <= 100) {
+                title.textContent = 'Kombi-Paket: Active Breaks + MedX-Impulstage';
+                desc.textContent = 'Ideal für mittelständische Teams: Wöchentliche Bewegungseinheiten kombiniert mit quartalsweisem MedX-Rückenscreening.';
+            } else {
+                title.textContent = 'Corporate BGM-System: MedX-Zirkel & Kursprogramm';
+                desc.textContent = 'Ganzheitliche Betreuung mit mobiler MedX-Rückenstraße vor Ort und parallelen Präventionskursen für mehrere Abteilungen.';
+            }
+        }
+
+        function triggerCompanyInquiry() {
+            openInquiry('firma', `Anfrage für Betriebliches Gesundheitsmanagement (ca. ${companyEmployeeCount} Mitarbeitende).`);
+        }
+
+        function toggleGlassFaq(idx) {
+            const body = document.getElementById(`faq-body-${idx}`);
+            const chevron = document.getElementById(`faq-chevron-${idx}`);
+            if (!body) return;
+            const isHidden = body.classList.contains('hidden');
+            body.classList.toggle('hidden');
+            if (chevron) chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        function selectContextPill(topic) {
+            selectedInquiryTopic = topic;
+            document.querySelectorAll('.ctx-pill').forEach(btn => {
+                if (btn.dataset.ctx === topic) {
+                    btn.className = 'ctx-pill py-2.5 px-3 rounded-xl text-xs font-bold transition-all text-center bg-white/15 text-red-300 border border-white/25 shadow-sm';
+                } else {
+                    btn.className = 'ctx-pill py-2.5 px-3 rounded-xl text-xs font-medium transition-all text-center text-slate-400 hover:text-white border border-transparent';
+                }
+            });
+            const container = document.getElementById('context-dynamic-fields');
+            if (container) {
+                container.innerHTML = contextFieldTemplates[topic] || contextFieldTemplates.verein;
+            }
+        }
+
+        function submitInquiryForm(e) {
+            e.preventDefault();
+            const form = document.getElementById('glass-inquiry-form');
+            if (!form.reportValidity()) return;
+
+            const statusRegion = document.getElementById('form-status');
+
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+            data._topic = selectedInquiryTopic;
+            data._timestamp = new Date().toISOString();
+            data._url = window.location.href;
+
+            const subject = `Rinormotion Anfrage (${selectedInquiryTopic})`;
+            const message = Object.entries(data)
+                .map(([key, value]) => `${key}: ${value}`)
+                .join('\n');
+            const emailLink = document.getElementById('form-email-link');
+            emailLink.href = `mailto:kontakt@rinormotion.de?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+            document.getElementById('form-email-fallback').classList.remove('hidden');
+            if (statusRegion) {
+                statusRegion.textContent = 'Dein E-Mail-Entwurf ist bereit. Öffne ihn und sende die Nachricht über dein E-Mail-Programm ab.';
+            }
+            emailLink.focus();
+        }
+
+        // Specular Mouse Light Tracking
+        function bindSpecularGlassTracking() {
+            document.querySelectorAll('.liquid-glass-interactive').forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+        }
+
+        // =========================================================
+        // LEGAL MODAL
+        // =========================================================
+        function openLegal(type) {
+            const modal = document.getElementById('legal-modal');
+            const title = document.getElementById('legal-title');
+            const content = document.getElementById('legal-content');
+
+            if (type === 'impressum') {
+                title.textContent = 'Impressum';
+                content.innerHTML = `
+                    <p><strong class="text-white">Angaben gemäß § 5 TMG:</strong></p>
+                    <p>Rinormotion · Inhaber: Rinor Maxhuni<br>Region Kreuztal / Siegen / Betzdorf / Marburg</p>
+                    <p><strong class="text-white">Kontakt:</strong><br>Telefon &amp; WhatsApp: 0178&nbsp;8066349<br>E-Mail: kontakt@rinormotion.de</p>
+                    <p><strong class="text-white">Schwerpunkte:</strong><br>Athletiktraining, Sportphysiotherapie, Leistungsdiagnostik, Betriebliche Gesundheitsförderung (Prevento &amp; ZS Health Management / MedX) sowie Personal Training.</p>
+                `;
+            } else {
+                title.textContent = 'Datenschutzerklärung';
+                content.innerHTML = `
+                    <p><strong class="text-white">1. Datenschutz auf einen Blick</strong><br>Ihre personenbezogenen Daten werden vertraulich und gemäß den gesetzlichen Datenschutzvorschriften (DSGVO) verarbeitet.</p>
+                    <p><strong class="text-white">2. Verantwortliche Stelle</strong><br>Rinormotion · Rinor Maxhuni · kontakt@rinormotion.de · 0178&nbsp;8066349</p>
+                    <p><strong class="text-white">3. Kontaktaufnahme</strong><br>Angaben aus dem Anfrageformular oder via WhatsApp werden ausschließlich zur Bearbeitung Ihrer Anfrage verwendet und nicht ohne Ihre Einwilligung an Dritte weitergegeben.</p>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            renderIcons(modal);
+        }
+
+        function closeLegal() {
+            const modal = document.getElementById('legal-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        const initialRoute = parseRouteFromUrl();
+        activeRoute = initialRoute;
+        updateDocumentMeta(initialRoute);
+        renderRoute(initialRoute, false);
+    </script>
+</body>
+</html>

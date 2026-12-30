@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rmotion-v3';
+const CACHE_NAME = 'rmotion-v9';
 const CACHE_PREFIX = 'rmotion-';
 
 const BASE_PATH = self.registration.scope.replace(/\/sw\.js$/, '').replace(self.location.origin, '') || '/';
@@ -7,6 +7,7 @@ const STATIC_ASSETS = [
   BASE_PATH,
   `${BASE_PATH}index.html`,
   `${BASE_PATH}404.html`,
+  `${BASE_PATH}assets/rinor-portrait-640.webp`,
   `${BASE_PATH}dist/styles.css`,
   `${BASE_PATH}dist/inline-icons.js`,
 ];
@@ -52,7 +53,7 @@ self.addEventListener('fetch', (event) => {
   const isHtml = request.headers.get('accept')?.includes('text/html');
   const isStaticAsset =
     url.pathname.startsWith(`${basePath}dist/`) ||
-    /\.(?:css|js|xml|txt)$/.test(url.pathname);
+    /\.(?:css|js|xml|txt|webp)$/.test(url.pathname);
 
   if (!isHtml && !isStaticAsset) return;
 

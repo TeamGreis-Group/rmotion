@@ -1,24 +1,26 @@
 # Copyright and ownership
 
 **Project:** rmotion  
-**Project team:** TeamGreis  
-**Project contact:** Felix Greis  
-**Project website:** https://sites.google.com/view/rinormotion
+**Developer group:** TeamGreis-Group  
+**Project contact:** Felix Greis, team.greis@icloud.com  
+**Repository:** https://github.com/teamgreis/rmotion
 
-## Rights in the original project code
+Copyright © 2026 Felix Greis, for the code he authored. All rights reserved.
 
-Copyright and other intellectual-property rights in original rmotion code remain with the person or persons who created that code, or with a lawful successor or assignee. For code authored by Felix Greis and controlled by him, those rights remain with Felix Greis and are managed under the TeamGreis project designation.
+## Rights in the project code
 
-TeamGreis is a team/project name, not necessarily a separate legal entity. References to TeamGreis in project notices identify the project and its authorized maintainers; they do not independently establish that a separate company owns copyright.
+Copyright in rmotion code remains with the person or persons who created it, or with a lawful successor. Rights in third parties’ code are not claimed here.
 
-## Permission for Rinor Maxhuni
+TeamGreis-Group is a group of developers. It is expressly not a company or business enterprise and not a registered association (eingetragener Verein). Naming it in project notices does not transfer any rights to it.
 
-Rinor Maxhuni is an expressly named intended licensee under the TeamGreis Proprietary Commercial License (TG-PCL-1.0). Subject to his express acceptance, the license is intended to guarantee him the permissions described there—including use, modification, distribution, and commercial sale—at least through 1 January 2028 (inclusive), and perpetually thereafter while its terms are respected. Felix Greis may voluntarily make updates and improvements available to Rinor Maxhuni; there is no obligation to create, publish, deliver, or support updates. The license does not transfer ownership of pre-existing code to Rinor Maxhuni.
+## Licensing
+
+rmotion is proprietary software and not open source. Felix Greis licenses his rights to Rinor Maxhuni under the TeamGreis Proprietary Commercial License (TG-PCL-2.0), which takes effect once both have signed it. The terms are set out in [LICENSE.md](LICENSE.md); this notice grants no rights of its own.
 
 ## Contributions
 
-Copyright in contributions belongs to the relevant author or lawful rights holder unless a separate, valid written agreement provides otherwise. A contribution does not become the exclusive property of Felix Greis or TeamGreis merely because it is submitted to this repository.
+Contributors keep the rights in their contributions unless a separate agreement provides otherwise. Submitting a contribution does not by itself transfer ownership. Rinor Maxhuni’s contributions are subject to Section 7 of TG-PCL-2.0.
 
-## Notices
+## Third-party components
 
-Unless a file states otherwise, the project license and ownership terms are documented in [LICENSE](LICENSE). Third-party components retain their own copyright and license terms.
+Third-party components retain their own copyright notices and license terms.

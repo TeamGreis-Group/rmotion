@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://rmotion.ebase.ynh.fr/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://rmotion.ebase.ynh.fr/" />
@@ -11,58 +11,51 @@
   </url>
   <url>
     <loc>https://rmotion.ebase.ynh.fr/vereine</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://rmotion.ebase.ynh.fr/vereine" />
   </url>
   <url>
     <loc>https://rmotion.ebase.ynh.fr/firmen</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://rmotion.ebase.ynh.fr/firmen" />
   </url>
   <url>
     <loc>https://rmotion.ebase.ynh.fr/personal-training</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://rmotion.ebase.ynh.fr/personal-training" />
   </url>
   <url>
     <loc>https://rmotion.ebase.ynh.fr/trainer-werden</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://rmotion.ebase.ynh.fr/trainer-werden" />
   </url>
   <url>
     <loc>https://rmotion.ebase.ynh.fr/kontakt</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://rmotion.ebase.ynh.fr/kontakt" />
   </url>
   <url>
     <loc>https://rmotion.ebase.ynh.fr/impressum</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://rmotion.ebase.ynh.fr/impressum" />
   </url>
   <url>
     <loc>https://rmotion.ebase.ynh.fr/datenschutz</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://rmotion.ebase.ynh.fr/datenschutz" />
-  </url>
-  <url>
-    <loc>https://rmotion.ebase.ynh.fr/admin</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>never</changefreq>
-    <priority>0.1</priority>
-    <xhtml:link rel="alternate" hreflang="de" href="https://rmotion.ebase.ynh.fr/admin" />
   </url>
 </urlset>
